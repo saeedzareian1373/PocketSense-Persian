@@ -49,6 +49,29 @@ class SettingsScreen extends StatelessWidget {
               onTap: () => pickLanguage(context),
             ),
           ),
+          ValueListenableBuilder<Currency>(
+            valueListenable: AppSettings.currency,
+            builder: (context, currency, _) => ListTile(
+              leading: const Icon(Icons.payments_outlined),
+              title: Text(l.currency),
+              subtitle: Text('${l.currencyName(currency.code)} (${currency.code})'),
+              onTap: () async {
+                // Open tabs reload, so their amounts show the new currency.
+                if (await pickCurrency(context, existingData: true)) (await LocalStore.instance()).notifyChanged();
+              },
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.dashboard_customize_outlined),
+            title: Text(l.homePage),
+            subtitle: Text(l.homePageSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HomeLayoutScreen())),
+          ),
+          header(l.appearance),
+          const _AppearanceSection(),
+          header(l.security),
+          const _SecuritySection(),
           ValueListenableBuilder<bool>(
             valueListenable: AppSettings.persianDigits,
             builder: (context, persianDigits, _) {
@@ -79,29 +102,6 @@ class SettingsScreen extends StatelessWidget {
               );
             },
           ),
-          ValueListenableBuilder<Currency>(
-            valueListenable: AppSettings.currency,
-            builder: (context, currency, _) => ListTile(
-              leading: const Icon(Icons.payments_outlined),
-              title: Text(l.currency),
-              subtitle: Text('${l.currencyName(currency.code)} (${currency.code})'),
-              onTap: () async {
-                // Open tabs reload, so their amounts show the new currency.
-                if (await pickCurrency(context, existingData: true)) (await LocalStore.instance()).notifyChanged();
-              },
-            ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.dashboard_customize_outlined),
-            title: Text(l.homePage),
-            subtitle: Text(l.homePageSubtitle),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HomeLayoutScreen())),
-          ),
-          header(l.appearance),
-          const _AppearanceSection(),
-          header(l.security),
-          const _SecuritySection(),
           header(l.settingsData),
           ListTile(
             leading: const Icon(Icons.account_balance_wallet_outlined),
