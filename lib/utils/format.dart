@@ -169,6 +169,23 @@ String formatDate(DateTime d) {
   return formatDigits(DateFormat.yMMMd().format(d));
 }
 
+String formatYear(DateTime d) => formatDigits(
+    Intl.getCurrentLocale().startsWith('fa') ? JalaliDate.fromGregorian(d).year : DateFormat.y().format(d));
+
+String formatMonth(DateTime d) => Intl.getCurrentLocale().startsWith('fa')
+    ? JalaliDate.monthNames[JalaliDate.fromGregorian(d).month - 1]
+    : formatDigits(DateFormat.MMM().format(d));
+
+String formatYearMonth(DateTime d) => '${formatMonth(d)} ${formatYear(d)}';
+
+String formatDayMonth(DateTime d) {
+  if (Intl.getCurrentLocale().startsWith('fa')) {
+    final j = JalaliDate.fromGregorian(d);
+    return formatDigits('${j.day} ${JalaliDate.monthNames[j.month - 1]}');
+  }
+  return formatDigits(DateFormat.MMMd().format(d));
+}
+
 /// Today at midnight, local time.
 DateTime todayDate() {
   final n = DateTime.now();
