@@ -1,4 +1,4 @@
-// Persian translations. Untranslated messages intentionally inherit English for now.
+// Persian translations; inherited English messages cover remaining intentionally untranslated strings.
 import 'app_localizations_en.dart';
 
 // ignore_for_file: type=lint
@@ -1202,4 +1202,712 @@ class AppLocalizationsFa extends AppLocalizationsEn {
 
   @override
   String get catBonus => 'پاداش';
+
+  @override
+  String themeName(String theme) => '{theme, select, system{پیش‌فرض دستگاه} light{روشن} dark{تیره} black{مشکی (AMOLED)} other{$theme}}';
+
+  @override
+  String get voiceDownloading => 'در حال دریافت مدل تشخیص گفتار…';
+
+  @override
+  String get voiceListening => 'در حال گوش دادن…';
+
+  @override
+  String get voiceStarting => 'در حال راه‌اندازی…';
+
+  @override
+  String get voiceTitle => 'ثبت صوتی';
+
+  @override
+  String voiceDownloadNote(int mb) => 'این دریافت فقط یک‌بار انجام می‌شود و حدود $mb مگابایت است. پس از آن ثبت صوتی آفلاین کار می‌کند.';
+
+  @override
+  String get voiceHint => 'مثال: «۳۵۰ هزار تومان برای ناهار خرج کردم»';
+
+  @override
+  String get voiceDidntCatch => 'متوجه نشدم. میکروفون را لمس کنید و دوباره بگویید.';
+
+  @override
+  String get voiceMicPermissionOff => 'دسترسی میکروفون غیرفعال است. آن را در تنظیمات اندروید برای Pocket Sense فعال کنید.';
+
+  @override
+  String get voiceNeedsConnection => 'تشخیص گفتار در این گوشی به اتصال اینترنت یا بسته زبان انگلیسی آفلاین نیاز دارد.';
+
+  @override
+  String voiceFailed(String detail) => 'تشخیص گفتار ناموفق بود ($detail).';
+
+  @override
+  String get voiceUnavailable => 'تشخیص گفتار در این گوشی در دسترس نیست.';
+
+  @override
+  String get voiceModelDownloadFailed => 'دریافت مدل گفتار انجام نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.';
+
+  @override
+  String voiceCouldntStart(String detail) => 'شروع تشخیص گفتار ممکن نشد ($detail).';
+
+  @override
+  String get voiceNeedsParecord => 'باز کردن میکروفون ممکن نیست؛ برای ورودی صوتی به ابزار parecord نیاز است.';
+
+  @override
+  String voiceMicOpenFailed(String detail) => 'باز کردن میکروفون ناموفق بود ($detail).';
+
+  @override
+  String voiceMicStopped(String detail) => 'میکروفون متوقف شد ($detail).';
+
+  @override
+  String csvLayoutHint(String columns) => 'برای دیدن ساختار فایل، ابتدا خروجی بگیرید: ستون‌ها $columns، تاریخ به شکل 2026-11-08، نوع income یا expense و مبلغ مانند 12.5.';
+
+  @override
+  String get csvNotUtf8 => 'این فایل متن UTF-8 نیست. در Excel آن را با قالب CSV UTF-8 ذخیره کنید.';
+
+  @override
+  String get csvPreviewNote => 'تا زمانی که وارد کردن را تأیید نکنید، چیزی ذخیره نمی‌شود. دسته‌بندی‌ها بر اساس نام تطبیق داده می‌شوند؛ دسته‌بندی ناشناخته خالی می‌ماند.';
+
+  @override
+  String get csvLayoutTitle => 'ساختار فایل';
+
+  @override
+  String get csvRuleDate => 'date: تاریخ به قالب سال-ماه-روز، مانند 2026-11-08.';
+
+  @override
+  String get csvRuleType => 'type: مقدار income برای درآمد یا expense برای هزینه.';
+
+  @override
+  String get csvRuleAmount => 'amount: مبلغ مثبت با نقطه اعشار، مانند 12.75. ویرگول فقط جداکننده هزارگان است. علامت منفی وارد نکنید؛ نوع تراکنش مشخص می‌کند هزینه است یا درآمد.';
+
+  @override
+  String get csvRuleOptional => 'ستون‌های category، merchant و account می‌توانند خالی باشند. ستون‌ها می‌توانند هر ترتیبی داشته باشند و ستون‌های اضافی نادیده گرفته می‌شوند.';
+
+  @override
+  String get csvExample => 'نمونه';
+
+  @override
+  String get csvNoRowsHere => 'در این بخش ردیفی وجود ندارد.';
+
+  @override
+  String csvImportN(int count) => 'وارد کردن $count تراکنش';
+
+  @override
+  String get importCategories => 'وارد کردن دسته‌بندی‌ها';
+
+  @override
+  String get importMerchants => 'وارد کردن فروشگاه‌ها و طرف‌حساب‌ها';
+
+  @override
+  String csvImportCategoriesN(int count) => 'وارد کردن $count دسته‌بندی';
+
+  @override
+  String csvImportMerchantsN(int count) => 'وارد کردن $count فروشگاه یا طرف‌حساب';
+
+  @override
+  String get csvPreviewNoteNames => 'تا زمان تأیید، چیزی ذخیره نمی‌شود. نام‌هایی که از قبل در فهرست دارید، بدون توجه به بزرگی و کوچکی حروف نادیده گرفته می‌شوند.';
+
+  @override
+  String get csvColName => 'نام';
+
+  @override
+  String get csvColType => 'نوع';
+
+  @override
+  String get csvColColor => 'رنگ';
+
+  @override
+  String get csvProblemName => 'نام خالی است.';
+
+  @override
+  String get csvProblemColor => 'رنگ باید به شکل #4f46e5 باشد.';
+
+  @override
+  String get csvRuleName => 'name: نام دسته‌بندی یا طرف‌حساب؛ هر ردیف یک مورد.';
+
+  @override
+  String get csvRuleColor => 'color: اختیاری، مانند #4f46e5. اگر خالی باشد، رنگ خاکستری انتخاب می‌شود.';
+
+  @override
+  String get csvRuleMerchant => 'name: نام فروشگاه یا طرف‌حساب؛ هر ردیف یک مورد.';
+
+  @override
+  String get csvSumCategoriesAdded => 'دسته‌بندی‌های افزوده‌شده';
+
+  @override
+  String get csvSumMerchantsAdded => 'طرف‌حساب‌های افزوده‌شده';
+
+  @override
+  String get csvSumAlreadyThere => 'از قبل در فهرست وجود داشت';
+
+  @override
+  String get csvImporting => 'در حال وارد کردن…';
+
+  @override
+  String csvImportingDetail(int count) => '$count ردیف. موارد تکراری و نامعتبر رد می‌شوند.';
+
+  @override
+  String get csvImportComplete => 'وارد کردن کامل شد';
+
+  @override
+  String get csvImportCompleteBody => 'اطلاعات شما مانند سایر داده‌های Pocket Sense ذخیره و رمزنگاری شدند.';
+
+  @override
+  String get csvSumAdded => 'تراکنش‌های افزوده‌شده';
+
+  @override
+  String get csvSumDuplicates => 'موارد تکراری رد شدند';
+
+  @override
+  String get csvSumRejected => 'ردیف‌های نامعتبر';
+
+  @override
+  String get csvSumCategories => 'دسته‌بندی‌های تطبیق‌یافته';
+
+  @override
+  String get csvSumMerchants => 'طرف‌حساب‌های جدید ذخیره‌شده';
+
+  @override
+  String get csvSumUncategorized => 'ردیف‌های بدون دسته‌بندی';
+
+  @override
+  String get exportDone => 'فایل پشتیبان ذخیره شد.';
+
+  @override
+  String exportFailed(String error) => 'خروجی گرفتن ناموفق بود: $error';
+
+  @override
+  String get importConfirmTitle => 'همه اطلاعات جایگزین شوند؟';
+
+  @override
+  String get importConfirmBody => 'تمام اطلاعات فعلی Pocket Sense با فایل پشتیبان جایگزین می‌شود. این کار قابل بازگشت نیست.';
+
+  @override
+  String get importAction => 'جایگزینی';
+
+  @override
+  String importDone(int count) => '$count مورد بازیابی شد.';
+
+  @override
+  String get backupNotJson => 'این فایل JSON معتبر نیست؛ هیچ تغییری اعمال نشد.';
+
+  @override
+  String get backupNotABackup => 'این فایل پشتیبان Pocket Sense نیست؛ هیچ تغییری اعمال نشد.';
+
+  @override
+  String get backupTooNew => 'این پشتیبان با نسخه جدیدتری از Pocket Sense ساخته شده است. برنامه را به‌روزرسانی و دوباره تلاش کنید.';
+
+  @override
+  String backupWrongCurrency(String currency) => 'این پشتیبان از واحد پولی پشتیبانی‌نشده ($currency) استفاده می‌کند؛ هیچ تغییری اعمال نشد.';
+
+  @override
+  String backupBadData(String detail) => 'فایل پشتیبان اطلاعات نامعتبر دارد؛ هیچ تغییری اعمال نشد. ($detail)';
+
+  @override
+  String backupReadFailed(String error) => 'خواندن فایل ممکن نشد: $error';
+
+  @override
+  String get backupPassword => 'گذرواژه پشتیبان';
+
+  @override
+  String get backupPasswordSubtitle => 'فایل‌های پشتیبان را رمزنگاری می‌کند';
+
+  @override
+  String get chooseBackupPassword => 'یک گذرواژه برای پشتیبان انتخاب کنید';
+
+  @override
+  String get backupPasswordWarning => 'فایل‌های پشتیبان با این گذرواژه رمزنگاری می‌شوند. برنامه آن را در این دستگاه نگه می‌دارد، اما برای بازیابی در دستگاه دیگر به آن نیاز دارید. در صورت فراموشی، پشتیبان‌ها باز نخواهند شد.';
+
+  @override
+  String get backupPasswordChangeNote => 'پشتیبان‌هایی که قبلاً ساخته‌اید، گذرواژه قبلی خود را حفظ می‌کنند.';
+
+  @override
+  String get passwordLabel => 'گذرواژه';
+
+  @override
+  String get repeatPasswordLabel => 'تکرار گذرواژه';
+
+  @override
+  String passwordTooShort(int min) => 'حداقل $min نویسه وارد کنید';
+
+  @override
+  String get passwordsDontMatch => 'گذرواژه‌ها یکسان نیستند';
+
+  @override
+  String get backupPasswordSaved => 'گذرواژه پشتیبان ذخیره شد.';
+
+  @override
+  String get encryptedBackupTitle => 'این فایل پشتیبان رمزنگاری شده است';
+
+  @override
+  String get encryptedBackupBody => 'گذرواژه‌ای را که هنگام ساخت فایل استفاده شد وارد کنید.';
+
+  @override
+  String get backupWrongPassword => 'گذرواژه اشتباه است یا فایل آسیب دیده؛ هیچ تغییری اعمال نشد.';
+
+  @override
+  String get preparingBackup => 'در حال رمزنگاری فایل پشتیبان…';
+
+  @override
+  String get unlock => 'باز کردن قفل';
+
+  @override
+  String get autoBackup => 'پشتیبان‌گیری خودکار';
+
+  @override
+  String get autoBackupOff => 'خاموش';
+
+  @override
+  String autoBackupOn(String folder) => 'روزانه در $folder';
+
+  @override
+  String autoBackupLast(String date) => 'آخرین پشتیبان: $date';
+
+  @override
+  String autoBackupFailed(String error) => 'آخرین پشتیبان‌گیری خودکار ناموفق بود: $error';
+
+  @override
+  String get autoBackupFolderUnusable => 'Pocket Sense نمی‌تواند در این پوشه بنویسد. در اندروید پوشه‌ای از Documents یا Download انتخاب کنید.';
+
+  @override
+  String wrongPin(int remaining) => 'رمز نادرست است. تلاش‌های باقی‌مانده: $remaining';
+
+  @override
+  String tooManyAttempts(int seconds) => 'تلاش‌های ناموفق زیاد است. $seconds ثانیه دیگر دوباره تلاش کنید.';
+
+  @override
+  String get forgotPinBody => 'رمز قابل بازیابی نیست. تنها راه ورود دوباره، پاک کردن همه اطلاعات این دستگاه و شروع مجدد است. پس از آن می‌توانید فایل پشتیبان را بازیابی کنید.';
+
+  @override
+  String get backupLaterHint => 'هر زمان خواستید از تنظیمات ← پشتیبان‌گیری می‌توانید وارد یا خارج کنید.';
+
+  @override
+  String get securityLaterHint => 'هر زمان خواستید می‌توانید این گزینه را از تنظیمات ← امنیت تغییر دهید.';
+
+  @override
+  String get biometricOfferTitle => 'با اثر انگشت یا چهره باز شود؟';
+
+  @override
+  String get biometricOfferBody => 'به‌جای وارد کردن رمز از اثر انگشت یا چهره استفاده کنید. رمز همچنان قابل استفاده خواهد بود.';
+
+  @override
+  String get turnOn => 'فعال‌سازی';
+
+  @override
+  String get notNow => 'فعلاً نه';
+
+  @override
+  String get aboutLegalese => '© ۲۰۲۶ software-ace\nنرم‌افزار آزاد تحت مجوز GNU GPL نسخه ۳ یا بالاتر.';
+
+  @override
+  String syncVisibleAs(String name) => 'دستگاه‌های دیگر این دستگاه را با نام $name می‌بینند';
+
+  @override
+  String get syncPairHelp => 'در دستگاه دیگر نیز از تنظیمات ← همگام‌سازی ← جفت‌سازی دستگاه را باز کنید و سپس آن را در فهرست زیر انتخاب کنید.';
+
+  @override
+  String get syncLooking => 'در حال جست‌وجوی دستگاه‌ها…';
+
+  @override
+  String get syncNotFoundHint => 'دستگاهی پیدا نشد؟ بررسی کنید:\n• هر دو دستگاه به یک Wi-Fi متصل باشند.\n• این صفحه در هر دو دستگاه باز باشد.\n• دیوار آتش شبکه، ارتباط برنامه را مسدود نکرده باشد.';
+
+  @override
+  String syncCodeBody(String name) => 'مطمئن شوید $name همین کد را نمایش می‌دهد:';
+
+  @override
+  String syncIncomingTitle(String name) => '$name می‌خواهد با این دستگاه جفت شود';
+
+  @override
+  String syncWaitingFor(String name) => 'در انتظار تأیید $name…';
+
+  @override
+  String syncPairedWith(String name) => 'با $name جفت شد';
+
+  @override
+  String get syncFirstTitle => 'هر دو دستگاه اطلاعات دارند';
+
+  @override
+  String syncFirstBody(String name) => 'اطلاعات دو دستگاه ترکیب شود یا اطلاعات این دستگاه با اطلاعات $name جایگزین شود؟';
+
+  @override
+  String get syncCombine => 'ترکیب';
+
+  @override
+  String get syncReplace => 'جایگزینی اطلاعات این دستگاه';
+
+  @override
+  String get syncReplaceTitle => 'اطلاعات این دستگاه جایگزین شود؟';
+
+  @override
+  String syncReplaceBody(String name) => 'همه اطلاعات این دستگاه پاک و با اطلاعات $name جایگزین می‌شود. این کار قابل بازگشت نیست؛ بهتر است ابتدا پشتیبان بگیرید.';
+
+  @override
+  String get syncReplaceAction => 'جایگزینی';
+
+  @override
+  String get syncErrUnreachable => 'ارتباط با دستگاه برقرار نشد. آیا Pocket Sense در دستگاه دیگر و روی همان Wi-Fi باز است؟';
+
+  @override
+  String get syncErrDeclined => 'درخواست جفت‌سازی رد شد یا زمان آن به پایان رسید.';
+
+  @override
+  String get syncErrBusy => 'این دستگاه در حال جفت‌سازی با دستگاه دیگری است. کمی بعد دوباره تلاش کنید.';
+
+  @override
+  String get syncErrVersion => 'نسخه Pocket Sense را در هر دو دستگاه یکسان کنید.';
+
+  @override
+  String syncErrCurrency(String currency) => 'دستگاه دیگر از واحد پول $currency استفاده می‌کند. در تنظیمات هر دو دستگاه واحد پول یکسانی انتخاب کنید.';
+
+  @override
+  String get syncErrCode => 'جفت‌سازی لغو شد.';
+
+  @override
+  String syncErrFailed(String detail) => 'جفت‌سازی انجام نشد: $detail';
+
+  @override
+  String syncStateSynced(String when) => 'همگام‌سازی شد: $when';
+
+  @override
+  String get syncStateNever => 'هنوز همگام‌سازی نشده است';
+
+  @override
+  String get syncStateSyncing => 'در حال همگام‌سازی…';
+
+  @override
+  String get syncStateUnreachable => 'در این شبکه پیدا نشد';
+
+  @override
+  String get syncStateNeedsUpdate => 'Pocket Sense را در هر دو دستگاه به‌روزرسانی کنید';
+
+  @override
+  String get syncStateOtherCurrency => 'واحد پول متفاوت است؛ در هر دو دستگاه واحد یکسانی انتخاب کنید';
+
+  @override
+  String get syncStateNotPaired => 'این دستگاه دیگر با این دستگاه جفت نیست. آن را لغو جفت‌سازی و دوباره متصل کنید.';
+
+  @override
+  String get syncStateFailed => 'آخرین همگام‌سازی ناموفق بود';
+
+  @override
+  String syncLastSeen(String state, String when) => '$state · آخرین همگام‌سازی: $when';
+
+  @override
+  String syncUnpairTitle(String name) => 'جفت‌سازی با $name لغو شود؟';
+
+  @override
+  String get syncUnpairBody => 'اطلاعات در هر دو دستگاه باقی می‌ماند؛ فقط اشتراک تغییرات متوقف می‌شود.';
+
+  @override
+  String syncArrived(int count, String name) => '$count تغییر از $name';
+
+  @override
+  String get importConfirmSynced => 'دستگاه‌های همگام‌شده در همگام‌سازی بعدی همین اطلاعات را دریافت می‌کنند.';
+
+  @override
+  String syncStartFailed(String detail) => 'شروع همگام‌سازی ناموفق بود: $detail';
+
+  @override
+  String settleLentBody(String person, String amount) => 'ثبت می‌شود که $person امروز مانده بدهی $amount را بازپرداخت کرده است؛ مبلغ به تراکنش‌ها افزوده و وام بسته می‌شود.';
+
+  @override
+  String settleBorrowedBody(String person, String amount) => 'ثبت می‌شود که امروز مانده بدهی $amount را به $person پرداخت کرده‌اید؛ مبلغ به تراکنش‌ها افزوده و وام بسته می‌شود.';
+
+  @override
+  String repayUpTo(String amount) => 'تا سقف $amount';
+
+  @override
+  String amountAtMost(String amount) => 'حداکثر $amount، به اندازه مانده بدهی';
+
+  @override
+  String amountAtLeastRepaid(String amount) => 'حداقل $amount، که تاکنون بازپرداخت شده است';
+
+  @override
+  String get deleteLoanTitle => 'این وام حذف شود؟';
+
+  @override
+  String deleteLoanBody(int count) => '$count تراکنش مرتبط با این وام نیز حذف می‌شود.';
+
+  @override
+  String get noSettledLoans => 'وام تسویه‌شده‌ای وجود ندارد';
+
+  @override
+  String get noOpenLoans => 'هیچ بدهی یا طلب بازی وجود ندارد';
+
+  @override
+  String loanPaymentFor(String person) => 'پرداخت بابت بدهی $person';
+
+  @override
+  String loanPaymentFrom(String person) => 'دریافت از $person';
+
+  @override
+  String get reminderSameDayDueTime => 'در روز سررسید و در ساعت تعیین‌شده';
+
+  @override
+  String reminderDaysBefore(int days) => '$days روز قبل';
+
+  @override
+  String get reminderWeekBefore => 'یک هفته قبل';
+
+  @override
+  String get reminderPermissionOff => 'اعلان‌های Pocket Sense خاموش هستند و یادآورها نمایش داده نمی‌شوند. اجازه اعلان را در تنظیمات اندروید فعال کنید.';
+
+  @override
+  String get reminderBackgroundNote => 'برای دریافت یادآورها، اجرای خودکار برنامه را فعال کنید و محدودیت باتری را بردارید.';
+
+  @override
+  String get reminderDesktopNote => 'یادآورها هنگام باز بودن Pocket Sense نمایش داده می‌شوند؛ موارد ازدست‌رفته نیز هنگام باز کردن برنامه نشان داده می‌شوند.';
+
+  @override
+  String get reminderCreate => 'ایجاد تراکنش';
+
+  @override
+  String reminderWhen(int days) => '$days روز تا سررسید';
+
+  @override
+  String reminderLate(int days) => '$days روز از سررسید گذشته است';
+
+  @override
+  String reminderRecurring(String name, String when) => 'موعد $name فرا رسیده است ($when). بخش تکرارشونده‌ها را بررسی کنید.';
+
+  @override
+  String reminderRecurringAmount(String name, String amount, String when) => 'موعد $name با مبلغ $amount فرا رسیده است ($when).';
+
+  @override
+  String reminderLoan(String person, String when) => 'موعد وام شما با $person فرا رسیده است ($when).';
+
+  @override
+  String reminderLent(String person, String amount, String when) => '$person مبلغ $amount به شما بدهکار است ($when).';
+
+  @override
+  String reminderBorrowed(String person, String amount, String when) => 'شما مبلغ $amount به $person بدهکار هستید ($when).';
+
+  @override
+  String get reminderAmounts => 'نمایش مبلغ در یادآورها';
+
+  @override
+  String get reminderAmountsSubtitle => 'نمایش مبالغ در اعلان‌های سررسید وام و تراکنش‌های تکرارشونده';
+
+  @override
+  String get widgetAmountsSubtitle => 'نمایش موجودی و هزینه‌ها در ابزارک صفحه اصلی؛ هرکسی که صفحه شما را ببیند آن‌ها را می‌بیند.';
+
+  @override
+  String widgetSpentOn(String date) => 'هزینه‌های $date';
+
+  @override
+  String get widgetChooseAccount => 'برای انتخاب حساب لمس کنید';
+
+  @override
+  String get widgetAmountsHint => 'نمایش مبالغ در تنظیمات ← امنیت';
+
+  @override
+  String get widgetStamp => 'پنهان';
+
+  @override
+  String widgetStyleName(String style) => '{style, select, leather{کیف چرمی} coins{سکه‌ها} lcd{نمایشگر جیبی} receipt{رسید} plain{ساده} other{$style}}';
+
+  @override
+  String accountClosedName(String name) => '$name (بسته)';
+
+  @override
+  String accountKind(String kind) => '{kind, select, bank{بانکی} savings{پس‌انداز} card{کارت} ewallet{کیف پول الکترونیکی} other{نقدی}}';
+
+  @override
+  String accountEntries(int count) => '$count ثبت';
+
+  @override
+  String transferBelowZero(String name) => 'این انتقال موجودی $name را منفی می‌کند. همچنان می‌توانید ادامه دهید.';
+
+  @override
+  String transferToAccount(String name) => 'به $name';
+
+  @override
+  String transferFromAccount(String name) => 'از $name';
+
+  @override
+  String get openingBalanceHint => 'موجودی فعلی حساب؛ به‌عنوان درآمد محاسبه نمی‌شود. برای کارت بدهکار، مبلغ را با علامت منفی وارد کنید.';
+
+  @override
+  String get useForNewEntriesHint => 'برای تغییر، این گزینه را برای حساب دیگری فعال کنید.';
+
+  @override
+  String get closedAccountsNote => 'حساب‌های بسته تاریخچه خود را حفظ می‌کنند، اما در خانه، انتخاب حساب و انتقال وجه نمایش داده نمی‌شوند.';
+
+  @override
+  String get lastAccountNote => 'حداقل یک حساب باز لازم است؛ بنابراین این حساب بسته نمی‌شود.';
+
+  @override
+  String get closeAccountHint => 'تاریخچه حفظ می‌شود، اما حساب از خانه و فهرست انتخاب حساب پنهان خواهد شد.';
+
+  @override
+  String closeAccountTitle(String name) => 'حساب $name بسته شود؟';
+
+  @override
+  String closeAccountMoney(String name, String amount) => 'هنوز مبلغ $amount در حساب $name وجود دارد. این مبلغ به‌صورت انتقال به حساب زیر منتقل می‌شود:';
+
+  @override
+  String closeAccountOwes(String name, String amount) => 'حساب $name مبلغ $amount بدهکار است. آن را از حساب زیر پرداخت کنید:';
+
+  @override
+  String closeAccountRecurring(int count) => '$count مورد تکرارشونده این حساب نیز منتقل می‌شود.';
+
+  @override
+  String get closeAccountKeeps => 'تراکنش‌های حساب در تاریخچه و نمودارها باقی می‌مانند. می‌توانید آن را از تنظیمات ← حساب‌ها دوباره باز کنید.';
+
+  @override
+  String get closeAccountConfirm => 'بستن حساب';
+
+  @override
+  String deleteAccountTitle(String name) => 'حساب $name حذف شود؟';
+
+  @override
+  String deleteAccountBody(int count) => 'هیچ‌کدام از اطلاعات حذف نمی‌شوند؛ موجودی اولیه و انتقال‌ها به حساب انتخاب‌شده منتقل می‌شوند. تعداد ثبت‌ها: $count';
+
+  @override
+  String get deleteAccountNoUndo => 'این کار در این دستگاه و دستگاه‌های جفت‌شده قابل بازگشت نیست. اگر دیگر از حساب استفاده نمی‌کنید، بهتر است آن را ببندید.';
+
+  @override
+  String get deleteAccountConfirm => 'انتقال و حذف';
+
+  @override
+  String becomesDefaultIfDefault(String name) => 'اگر این حساب پیش‌فرض بوده، $name به حساب پیش‌فرض تبدیل می‌شود.';
+
+  @override
+  String get csvSumUnknownAccounts => 'ردیف‌هایی که در حساب پیش‌فرض قرار گرفتند (حساب پیدا نشد)';
+
+  @override
+  String get catCirclePayments => 'پرداخت‌های صندوق';
+
+  @override
+  String get catCirclePayouts => 'دریافتی‌های صندوق';
+
+  @override
+  String circleRoundsRange(int max) => 'از ۲ تا $max';
+
+  @override
+  String circleTurnRange(int rounds) => 'از ۱ تا $rounds';
+
+  @override
+  String get noCirclesHint => 'صندوق‌های پس‌اندازی را که عضو آن‌ها هستید، پرداخت هر نوبت و زمان دریافت سهم خود را پیگیری کنید.';
+
+  @override
+  String get circleOwesYou => 'صندوق به شما بدهکار است';
+
+  @override
+  String get youOweCircle => 'شما به صندوق بدهکارید';
+
+  @override
+  String circleRoundOf(int round, int rounds) => 'نوبت $round از $rounds';
+
+  @override
+  String circleTerms(String amount, int rounds, String frequency) => '$amount × $rounds · $frequency';
+
+  @override
+  String circleTurnOn(String date) => 'نوبت شما: $date';
+
+  @override
+  String circlePayoutOf(String amount) => 'دریافتی به مبلغ $amount';
+
+  @override
+  String get circleUpToTurn => 'تا زمان نوبت خود پرداخت می‌کنید';
+
+  @override
+  String get circleAfterTurn => 'پس از نوبت خود پرداخت می‌کنید';
+
+  @override
+  String circlePaid(String amount) => '$amount پرداخت شد';
+
+  @override
+  String circlePaymentTo(String name) => 'پرداخت به صندوق $name';
+
+  @override
+  String circlePayoutFrom(String name) => 'دریافتی از صندوق $name';
+
+  @override
+  String reminderCircle(String name, String when) => 'موعد پرداخت صندوق $name فرا رسیده است ($when).';
+
+  @override
+  String reminderCircleAmount(String name, String amount, String when) => 'موعد پرداخت $amount برای صندوق $name فرا رسیده است ($when).';
+
+  @override
+  String get homeCirclesAlwaysShown => 'همیشه نمایش داده می‌شود: راه ورود به صندوق‌های پس‌انداز';
+
+  @override
+  String get vaultCreateTitle => 'تعیین عبارت امنیتی';
+
+  @override
+  String get vaultCreateBody => 'مخزن کلید سیستم فعال نیست؛ بنابراین Pocket Sense کلیدهای رمزنگاری را در فایلی نگه می‌دارد که با این عبارت امنیتی محافظت می‌شود. هر بار که برنامه را باز کنید باید آن را وارد کنید. اگر فراموش شود، اطلاعات بازیابی‌پذیر نیست.';
+
+  @override
+  String get vaultUnlockTitle => 'عبارت امنیتی را وارد کنید';
+
+  @override
+  String get vaultUnlockBody => 'چون هنگام راه‌اندازی مخزن کلید سیستم فعال نبود، کلیدهای رمزنگاری Pocket Sense با عبارت امنیتی شما محافظت می‌شوند.';
+
+  @override
+  String get vaultPassphrase => 'عبارت امنیتی';
+
+  @override
+  String get vaultRepeat => 'تکرار عبارت امنیتی';
+
+  @override
+  String get vaultMismatch => 'عبارت‌های امنیتی یکسان نیستند';
+
+  @override
+  String get vaultWrong => 'عبارت امنیتی نادرست است';
+
+  @override
+  String get vaultForgot => 'عبارت امنیتی را فراموش کرده‌اید؟';
+
+  @override
+  String get vaultForgotBody => 'بدون عبارت امنیتی امکان باز کردن اطلاعات وجود ندارد. همه اطلاعات پاک و برنامه با عبارت جدید شروع شود؟ پس از آن می‌توانید پشتیبان را بازیابی کنید.';
+
+  @override
+  String circleNextReminder(String time) => 'یادآوری پرداخت بعدی: $time';
+
+  @override
+  String countdownDays(int count) => '$count روز';
+
+  @override
+  String countdownHours(int count) => '$count ساعت';
+
+  @override
+  String countdownMinutes(int count) => '$count دقیقه';
+
+  @override
+  String countdownSeconds(int count) => '$count ثانیه';
+
+  @override
+  String get countdownSeparator => '، ';
+
+  @override
+  String nextReminderIn(String time) => 'یادآوری بعدی تا $time';
+
+  @override
+  String get deleteTransferTitle => 'این انتقال وجه حذف شود؟';
+
+  @override
+  String get showOlderEntries => 'نمایش ثبت‌های قدیمی‌تر';
+
+  @override
+  String get recurringViewItems => 'فهرست موارد';
+
+  @override
+  String get recurringViewCalendar => 'تقویم';
+
+  @override
+  String get stillComingIn => 'دریافتی‌های پیش رو';
+
+  @override
+  String get stillGoingOut => 'پرداختی‌های پیش رو';
+
+  @override
+  String calendarOverdueCount(int count) => '$count مورد از سررسید گذشته است';
+
+  @override
+  String deleteSubcategoryBody(String parent) => 'تراکنش‌ها و موارد تکرارشونده آن به دسته‌بندی $parent منتقل می‌شوند. بودجه آن حذف خواهد شد. این کار قابل بازگشت نیست.';
+
+  @override
+  String get deleteParentCategoryBody => 'زیر‌دسته‌ها به دسته‌بندی اصلی تبدیل می‌شوند. تراکنش‌های دسته اصلی بدون دسته می‌شوند و بودجه‌های آن حذف خواهند شد.';
+
+  @override
+  String get csvProblemParent => 'دسته والد باید دسته اصلی و از همان نوع باشد؛ یا از قبل وجود داشته باشد یا در همین فایل افزوده شود.';
+
+  @override
+  String get csvRuleParent => 'parent: اختیاری؛ نام دسته‌بندی اصلی هم‌نوع که این دسته زیرمجموعه آن است.';
 }
