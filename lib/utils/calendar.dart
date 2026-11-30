@@ -23,8 +23,26 @@ class CalendarItem {
 
 /// Everything due in [month] of [year]. Paused recurring items and settled
 /// or undated loans have no due date, so they're left out.
-List<CalendarItem> monthItems(int year, int month, {required List<RecurringExpense> recurring, required List<Loan> loans, required List<Circle> circles, required DateTime today}) {
-  final start = DateTime(year, month, 1), end = DateTime(year, month + 1, 0);
+List<CalendarItem> monthItems(int year, int month, {required List<RecurringExpense> recurring, required List<Loan> loans, required List<Circle> circles, required DateTime today}) =>
+    monthItemsInRange(
+      start: DateTime(year, month, 1),
+      end: DateTime(year, month + 1, 0),
+      recurring: recurring,
+      loans: loans,
+      circles: circles,
+      today: today,
+    );
+
+/// The same calendar calculation for any inclusive date range, including a
+/// Jalali month whose first and last days do not match Gregorian month bounds.
+List<CalendarItem> monthItemsInRange({
+  required DateTime start,
+  required DateTime end,
+  required List<RecurringExpense> recurring,
+  required List<Loan> loans,
+  required List<Circle> circles,
+  required DateTime today,
+}) {
   bool inMonth(DateTime d) => !d.isBefore(start) && !d.isAfter(end);
   final out = <CalendarItem>[];
   for (final r in recurring.where((r) => r.active)) {
