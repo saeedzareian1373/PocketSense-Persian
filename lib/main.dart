@@ -81,7 +81,7 @@ class PocketSenseApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([AppSettings.locale, AppSettings.theme, AppSettings.appStyle]),
+      listenable: Listenable.merge([AppSettings.locale, AppSettings.theme, AppSettings.appStyle, AppSettings.persianDigits]),
       builder: (context, _) => MaterialApp(
         onGenerateTitle: (c) => c.l10n.appTitle,
         debugShowCheckedModeBanner: false,
