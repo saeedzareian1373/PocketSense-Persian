@@ -80,7 +80,9 @@ class _JalaliDatePickerDialogState extends State<_JalaliDatePickerDialog> {
     final offset = (first.weekday + 1) % 7;
     final labels = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
 
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return AlertDialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
       titlePadding: const EdgeInsetsDirectional.fromSTEB(12, 12, 12, 0),
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -95,7 +97,7 @@ class _JalaliDatePickerDialogState extends State<_JalaliDatePickerDialog> {
               IconButton(
                 tooltip: 'ماه قبل',
                 onPressed: () => _moveMonth(-1),
-                icon: const Icon(Icons.chevron_left),
+                icon: Icon(rtl ? Icons.chevron_right : Icons.chevron_left),
               ),
               Expanded(
                 child: Center(
@@ -108,14 +110,14 @@ class _JalaliDatePickerDialogState extends State<_JalaliDatePickerDialog> {
               IconButton(
                 tooltip: 'ماه بعد',
                 onPressed: () => _moveMonth(1),
-                icon: const Icon(Icons.chevron_right),
+                icon: Icon(rtl ? Icons.chevron_left : Icons.chevron_right),
               ),
             ],
           ),
         ],
       ),
       content: SizedBox(
-        width: 315,
+        width: MediaQuery.sizeOf(context).width - 40,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -153,11 +155,7 @@ class _JalaliDatePickerDialogState extends State<_JalaliDatePickerDialog> {
                 final selected = gregorian.year == _selected.year &&
                     gregorian.month == _selected.month &&
                     gregorian.day == _selected.day;
-                return Center(
-                  child: SizedBox(
-                    width: 38,
-                    height: 38,
-                    child: TextButton(
+                return TextButton(
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.zero,
                         foregroundColor: selected ? Theme.of(context).colorScheme.onPrimary : null,
@@ -166,9 +164,7 @@ class _JalaliDatePickerDialogState extends State<_JalaliDatePickerDialog> {
                       ),
                       onPressed: enabled ? () => setState(() => _selected = gregorian) : null,
                       child: Text(formatDigits(day)),
-                    ),
-                  ),
-                );
+                    );
               },
             ),
             const SizedBox(height: 4),
