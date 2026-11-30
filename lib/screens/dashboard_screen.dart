@@ -181,7 +181,7 @@ class _DashboardScreenState extends State<DashboardScreen> with DataAware {
             initialValue: selected,
             onSelected: (m) => _pickMonth(chart, m),
             itemBuilder: (_) => [
-              for (final m in months) CheckedPopupMenuItem(value: m, checked: m == selected, child: Text(DateFormat.yMMM().format(m))),
+              for (final m in months) CheckedPopupMenuItem(value: m, checked: m == selected, child: Text(formatYearMonth(m))),
             ],
             child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: Text(text, style: theme.textTheme.labelLarge)),
           ),
@@ -190,12 +190,12 @@ class _DashboardScreenState extends State<DashboardScreen> with DataAware {
 
     return Row(key: Key('monthPicker-${chart.name}'), mainAxisSize: MainAxisSize.min, children: [
       column(
-        DateFormat.y().format(selected),
+        formatYear(selected),
         arrow(Icons.keyboard_arrow_up, l.nextYear, DateTime(selected.year + 1, selected.month), selected.year < newest.year),
         arrow(Icons.keyboard_arrow_down, l.previousYear, DateTime(selected.year - 1, selected.month), selected.year > oldest.year),
       ),
       column(
-        DateFormat.MMM().format(selected),
+        formatMonth(selected),
         arrow(Icons.keyboard_arrow_up, material.nextMonthTooltip, DateTime(selected.year, selected.month + 1), selected.isBefore(newest)),
         arrow(Icons.keyboard_arrow_down, material.previousMonthTooltip, DateTime(selected.year, selected.month - 1), selected.isAfter(oldest)),
       ),
@@ -506,7 +506,7 @@ class _DashboardScreenState extends State<DashboardScreen> with DataAware {
                 // fl_chart always adds a label at the axis end; it collides with
                 // the last weekly tick one day earlier.
                 if (v == lastIdx && idx % 7 != 0) return const SizedBox.shrink();
-                return Padding(padding: const EdgeInsets.only(top: 4), child: Text(DateFormat.MMMd().format(_daily[idx].day)));
+                return Padding(padding: const EdgeInsets.only(top: 4), child: Text(formatDayMonth(_daily[idx].day)));
               }),
           ),
           topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
@@ -598,7 +598,7 @@ class _DashboardScreenState extends State<DashboardScreen> with DataAware {
             ],
             gridData: _grid(step),
             borderData: FlBorderData(show: false),
-            titlesData: _axes(step, (i) => DateFormat.MMM().format(_monthly[i].month)),
+            titlesData: _axes(step, (i) => formatMonth(_monthly[i].month)),
             barTouchData: _barTooltips(),
           )),
         ),
@@ -822,10 +822,10 @@ class _DashboardScreenState extends State<DashboardScreen> with DataAware {
   // entry time only when it was recorded on that same day; a back-dated entry's
   // creation time would be misleading.
   String _when(Transaction t) {
-    final day = DateFormat.yMMMEd().format(t.date);
+    final day = formatDate(t.date);
     final c = t.createdAt;
     final sameDay = c != null && c.year == t.date.year && c.month == t.date.month && c.day == t.date.day;
-    return sameDay ? '$day · ${DateFormat.Hm().format(c)}' : day;
+    return sameDay ? '$day · ${formatDigits(DateFormat.Hm().format(c))}' : day;
   }
 
   Widget _activityTile(ThemeData theme, Transaction t) {
