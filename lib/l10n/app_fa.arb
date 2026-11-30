@@ -109,7 +109,7 @@
   "checkAndSave": "بررسی و ذخیره",
   "dateToday": "امروز · {date}",
   "dateYesterday": "دیروز · {date}",
-  "enterPositiveAmount": "مبلغی بزرگ‌تر از صفر وارد کنید.",
+  "enterPositiveAmount": "با حداکثر {decimals} رقم اعشار، مبلغی بزرگ‌تر از صفر وارد کنید.",
   "enterAmount": "مبلغ را وارد کنید",
   "enterDescription": "شرح را وارد کنید",
   "enterName": "نام را وارد کنید",
