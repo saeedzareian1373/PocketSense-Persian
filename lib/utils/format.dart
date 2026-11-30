@@ -94,7 +94,8 @@ String formatMoney(int? fils, {bool showSign = false, String? locale, bool showH
   final mask = maskAmounts && !showHidden;
   final sign = mask ? '' : (fils < 0 ? '-' : (showSign ? '+' : ''));
   final n = mask ? '•••' : _number(c.decimals).format(fils.abs() / filsPerDinar);
-  return _arabic(locale) ? '\u2066$sign$n\u2069\u00A0${c.arabic ?? c.code}' : '$sign${c.code}\u00A0$n';
+  final formatted = _arabic(locale) ? '\u2066$sign$n\u2069\u00A0${c.arabic ?? c.code}' : '$sign${c.code}\u00A0$n';
+  return formatDigits(formatted);
 }
 
 /// Short axis label without the currency, e.g. "1.5k" or "250".
