@@ -3,7 +3,8 @@ import 'package:intl/intl.dart';
 import 'jalali_date.dart';
 
 /// The calendar window a budget is measured against, as inclusive dates.
-/// Weeks start on Monday (ISO 8601); months run from the 1st to the last day.
+/// Gregorian weeks start on Monday and months on day 1. In Persian mode,
+/// weeks start on Saturday and monthly budgets follow Jalali month boundaries.
 ({DateTime start, DateTime end}) budgetPeriod(String period, DateTime now) {
   final today = DateTime(now.year, now.month, now.day);
   final persian = Intl.getCurrentLocale().startsWith('fa');
