@@ -3,6 +3,8 @@ import 'dart:ui' show Color;
 import 'package:intl/intl.dart';
 import 'package:intl/number_symbols_data.dart' show currencyFractionDigits;
 
+import 'jalali_date.dart';
+
 // Money is stored everywhere as integer thousandths of the main unit, "fils"
 // as in 1 JOD = 1000 fils, whatever the currency. Sums never pick up
 // floating-point error, and switching currency relabels amounts without
@@ -54,11 +56,26 @@ const currencies = [
 /// What amounts are shown in. AppSettings sets it before the app starts.
 Currency appCurrency = currencies.first;
 
+/// Shared display preference; persisted by AppSettings. Input parsing accepts
+/// either digit set regardless of this display choice.
+bool usePersianDigits = false;
+
+String formatDigits(Object value) {
+  final text = value.toString();
+  if (!usePersianDigits) return text;
+  const western = '0123456789';
+  const persian = '۰۱۲۳۴۵۶۷۸۹';
+  return text.replaceAllMapped(RegExp(r'[0-9]'), (m) => persian[western.indexOf(m[0]!)]);
+}
+
 /// Hide amounts: every amount reads ••• (no digits, no sign) until revealed.
 /// Set by AmountPrivacy, which also rebuilds the app when it changes.
 bool maskAmounts = false;
 
-bool _arabic(String? locale) => (locale ?? Intl.getCurrentLocale()).startsWith('ar');
+bool _arabic(String? locale) {
+  final code = locale ?? Intl.getCurrentLocale();
+  return code.startsWith('ar') || code.startsWith('fa');
+}
 
 /// Latin digits in both languages (what banks and shops in the region
 /// print), so the pattern always uses 'en' number symbols regardless of the
@@ -84,7 +101,7 @@ String formatMoney(int? fils, {bool showSign = false, String? locale, bool showH
 String compactAmount(double dinars) {
   if (maskAmounts) return '•••';
   String trim(double v) => v == v.roundToDouble() ? '${v.toInt()}' : v.toStringAsFixed(1);
-  return dinars >= 1000 ? '${trim(dinars / 1000)}k' : trim(dinars);
+  return formatDigits(dinars >= 1000 ? '${trim(dinars / 1000)}k' : trim(dinars));
 }
 
 /// The currency label for an amount field: a prefix in English, a suffix in
@@ -138,12 +155,18 @@ int? parseAmount(String input, {int? decimals}) {
 String amountToInput(int fils) {
   final whole = fils ~/ filsPerDinar;
   final frac = (fils % filsPerDinar).toString().padLeft(3, '0').replaceFirst(RegExp(r'0+$'), '');
-  return frac.isEmpty ? '$whole' : '$whole.$frac';
+  return formatDigits(frac.isEmpty ? '$whole' : '$whole.$frac');
 }
 
 // A skeleton, not a fixed pattern: day/month order and punctuation follow
 // the locale (Arabic reads "1 أكتوبر 2026", not "أكتوبر 1, 2026").
-String formatDate(DateTime d) => DateFormat.yMMMd().format(d);
+String formatDate(DateTime d) {
+  if (Intl.getCurrentLocale().startsWith('fa')) {
+    final j = JalaliDate.fromGregorian(d);
+    return formatDigits('${j.day} ${JalaliDate.monthNames[j.month - 1]} ${j.year}');
+  }
+  return formatDigits(DateFormat.yMMMd().format(d));
+}
 
 /// Today at midnight, local time.
 DateTime todayDate() {
