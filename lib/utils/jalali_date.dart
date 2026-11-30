@@ -112,7 +112,7 @@ class JalaliDate {
     final zeroBased = year * 12 + month - 1 + amount;
     final newYear = _div(zeroBased, 12);
     final newMonth = _mod(zeroBased, 12) + 1;
-    final newDay = day.clamp(1, daysInMonth(newYear, newMonth));
+    final newDay = day.clamp(1, daysInMonth(newYear, newMonth)).toInt();
     return JalaliDate(newYear, newMonth, newDay);
   }
 
