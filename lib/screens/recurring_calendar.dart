@@ -96,7 +96,7 @@ class _RecurringCalendarState extends State<RecurringCalendar> {
     }
     final selectedJalali = _jalali ? JalaliDate.fromGregorian(_selected) : null;
     final selectedInMonth = _jalali
-        ? selectedJalali!.year == _jalaliMonth.year && selectedJalali.month == _jalaliMonth.month
+        ? selectedJalali?.year == _jalaliMonth.year && selectedJalali?.month == _jalaliMonth.month
         : _selected.year == _month.year && _selected.month == _month.month;
     final selectedDay = _jalali ? selectedJalali!.day : _selected.day;
     final dayItems = byDay[selectedInMonth ? selectedDay : 0] ?? const [];
