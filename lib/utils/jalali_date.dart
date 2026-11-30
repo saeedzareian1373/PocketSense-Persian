@@ -97,7 +97,7 @@ class JalaliDate {
   DateTime toGregorian() {
     final jdn = _j2d(year, month, day);
     final daysFromEpoch = jdn - 2440588;
-    final result = DateTime(1970, 1, 1).add(Duration(days: daysFromEpoch));
+    final result = DateTime.utc(1970, 1, 1).add(Duration(days: daysFromEpoch));
     return DateTime(result.year, result.month, result.day);
   }
 
