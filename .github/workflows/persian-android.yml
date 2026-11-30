@@ -1,0 +1,57 @@
+name: Persian Android validation
+
+on:
+  push:
+    branches:
+      - feature/persian-jalali
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version-file: pubspec.yaml
+          pub-cache-path: ${{ github.workspace }}/.pub-cache
+
+      - name: Get dependencies
+        run: |
+          flutter pub get --enforce-lockfile
+          sed -i '/build-id=none/!s/-Wl,/-Wl,--build-id=none,/' .pub-cache/hosted/pub.dev/jni-*/src/CMakeLists.txt
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      # This is a preview APK. Without the user's private release key it is
+      # debug-signed by Gradle; it cannot replace an APK signed by F-Droid or
+      # another release key. Never put signing keys in this repository.
+      - name: Build preview APKs
+        run: flutter build apk --release --split-per-abi
+
+      - name: Upload preview APKs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: PocketSense-Persian-Android-preview
+          path: build/app/outputs/flutter-apk/app-*-release.apk
+          if-no-files-found: error
+          retention-days: 7
