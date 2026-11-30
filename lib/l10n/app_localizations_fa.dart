@@ -334,7 +334,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String dateYesterday(String date) => 'دیروز · $date';
 
   @override
-  String get enterPositiveAmount => 'مبلغی بزرگ‌تر از صفر وارد کنید.';
+  String enterPositiveAmount(int decimals) => 'با حداکثر $decimals رقم اعشار، مبلغی بزرگ‌تر از صفر وارد کنید.';
 
   @override
   String get enterAmount => 'مبلغ را وارد کنید';
