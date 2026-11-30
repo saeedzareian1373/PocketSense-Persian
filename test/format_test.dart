@@ -140,6 +140,7 @@ void main() {
         expect(c.decimals, lessThanOrEqualTo(3), reason: c.code);
       }
       expect(currencies.map((c) => c.code).toSet(), hasLength(currencies.length));
+      expect(currencies.first.code, 'JOD', reason: 'keep the upstream default currency');
       expect(currencies, hasLength(102), reason: '100 international currencies plus Iranian rial and toman');
     });
 
