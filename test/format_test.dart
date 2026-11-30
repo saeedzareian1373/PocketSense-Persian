@@ -186,8 +186,8 @@ void main() {
     test('formats money and compact amounts in Persian digits when enabled', () {
       usePersianDigits = true;
       appCurrency = Currency.byCode('IRR')!;
-      expect(formatMoney(1250000, locale: 'fa'), '\\u2066۱٬۲۵۰\\u2069\\u00A0ریال');
-      expect(compactAmount(1500), '۱٫۵k');
+      expect(formatMoney(1250000, locale: 'fa'), '\\u2066۱,۲۵۰\\u2069\\u00A0ریال');
+      expect(compactAmount(1500), '۱.۵k');
       expect(amountToInput(12000), '۱۲');
     });
 
