@@ -1,5 +1,6 @@
-// Persian translations; inherited English messages cover remaining intentionally untranslated strings.
+// Persian localizations. Integer placeholders honor the digit preference.
 import 'app_localizations_en.dart';
+import '../utils/format.dart' show formatDigits;
 
 // ignore_for_file: type=lint
 
@@ -8,13 +9,6 @@ class AppLocalizationsFa extends AppLocalizationsEn {
 
   @override
   String get appTitle => 'پاکت‌سنس';
-
-  @override
-  String currencyName(String code) => switch (code) {
-    'IRR' => 'ریال ایران',
-    'IRT' => 'تومان ایران',
-    _ => 'واحد پول $code',
-  };
 
   @override
   String get cancel => 'لغو';
@@ -341,7 +335,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String dateYesterday(String date) => 'دیروز · $date';
 
   @override
-  String enterPositiveAmount(int decimals) => 'با حداکثر $decimals رقم اعشار، مبلغی بزرگ‌تر از صفر وارد کنید.';
+  String enterPositiveAmount(int decimals) => 'با حداکثر ${formatDigits(decimals)} رقم اعشار، مبلغی بزرگ‌تر از صفر وارد کنید.';
 
   @override
   String get enterAmount => 'مبلغ را وارد کنید';
@@ -356,7 +350,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get chooseCategory => 'یک دسته‌بندی انتخاب کنید';
 
   @override
-  String activeBudgets(int count) => '$count بودجه فعال';
+  String activeBudgets(int count) => '${formatDigits(count)} بودجه فعال';
 
   @override
   String get newBudget => 'بودجه جدید';
@@ -410,7 +404,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get freqYearly => 'سالانه';
 
   @override
-  String recurringCount(int count) => '$count مورد تکرارشونده';
+  String recurringCount(int count) => '${formatDigits(count)} مورد تکرارشونده';
 
   @override
   String get newRecurring => 'مورد تکرارشونده جدید';
@@ -440,13 +434,13 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get status => 'وضعیت';
 
   @override
-  String overdueDays(int days) => '$days روز از سررسید گذشته است';
+  String overdueDays(int days) => '${formatDigits(days)} روز از سررسید گذشته است';
 
   @override
   String get dueToday => 'سررسید امروز';
 
   @override
-  String dueInDays(int days) => 'سررسید تا $days روز دیگر';
+  String dueInDays(int days) => 'سررسید تا ${formatDigits(days)} روز دیگر';
 
   @override
   String get inactive => 'غیرفعال';
@@ -491,7 +485,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get deleteCategoryBody => 'تراکنش‌های این دسته‌بندی بدون دسته می‌شوند و بودجه آن حذف خواهد شد.';
 
   @override
-  String categoriesShown(int shown, int total) => 'نمایش $shown از $total دسته‌بندی';
+  String categoriesShown(int shown, int total) => 'نمایش ${formatDigits(shown)} از ${formatDigits(total)} دسته‌بندی';
 
   @override
   String get newCategory => 'دسته‌بندی جدید';
@@ -518,7 +512,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get merchantsSubtitle => 'نام اشخاص و کسب‌وکارهای طرف معامله';
 
   @override
-  String merchantsShown(int count) => '$count فروشگاه یا طرف‌حساب';
+  String merchantsShown(int count) => '${formatDigits(count)} فروشگاه یا طرف‌حساب';
 
   @override
   String get newMerchant => 'افزودن طرف‌حساب';
@@ -743,7 +737,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get deleteDigit => 'پاک کردن رقم';
 
   @override
-  String onboardingStep(int step, int total) => 'مرحله $step از $total';
+  String onboardingStep(int step, int total) => 'مرحله ${formatDigits(step)} از ${formatDigits(total)}';
 
   @override
   String get welcomeTitle => 'به Pocket Sense خوش آمدید';
@@ -1037,7 +1031,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get useForNewEntries => 'استفاده برای ثبت‌های جدید';
 
   @override
-  String closedAccounts(int count) => 'بسته‌شده · $count';
+  String closedAccounts(int count) => 'بسته‌شده · ${formatDigits(count)}';
 
   @override
   String get reopen => 'بازگشایی حساب';
@@ -1127,7 +1121,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get calendarNothingDue => 'برای این روز موردی سررسید ندارد';
 
   @override
-  String calendarDayItems(int count) => '$count مورد سررسید دارد';
+  String calendarDayItems(int count) => '${formatDigits(count)} مورد سررسید دارد';
 
   @override
   String calendarToday(String date) => 'امروز · $date';
@@ -1212,11 +1206,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
 
   @override
   String themeName(String theme) => switch (theme) {
-    'system' => 'پیش‌فرض دستگاه',
-    'light' => 'روشن',
-    'dark' => 'تیره',
-    'black' => 'مشکی (AMOLED)',
-    _ => theme,
+    'system' => 'پیش‌فرض دستگاه', 'light' => 'روشن', 'dark' => 'تیره', 'black' => 'مشکی (AMOLED)', _ => theme,
   };
 
   @override
@@ -1232,7 +1222,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get voiceTitle => 'ثبت صوتی';
 
   @override
-  String voiceDownloadNote(int mb) => 'این دریافت فقط یک‌بار انجام می‌شود و حدود $mb مگابایت است. پس از آن ثبت صوتی آفلاین کار می‌کند.';
+  String voiceDownloadNote(int mb) => 'این دریافت فقط یک‌بار انجام می‌شود و حدود ${formatDigits(mb)} مگابایت است. پس از آن ثبت صوتی آفلاین کار می‌کند.';
 
   @override
   String get voiceHint => 'مثال: «۳۵۰ هزار تومان برای ناهار خرج کردم»';
@@ -1298,7 +1288,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get csvNoRowsHere => 'در این بخش ردیفی وجود ندارد.';
 
   @override
-  String csvImportN(int count) => 'وارد کردن $count تراکنش';
+  String csvImportN(int count) => 'وارد کردن ${formatDigits(count)} تراکنش';
 
   @override
   String get importCategories => 'وارد کردن دسته‌بندی‌ها';
@@ -1307,10 +1297,10 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get importMerchants => 'وارد کردن فروشگاه‌ها و طرف‌حساب‌ها';
 
   @override
-  String csvImportCategoriesN(int count) => 'وارد کردن $count دسته‌بندی';
+  String csvImportCategoriesN(int count) => 'وارد کردن ${formatDigits(count)} دسته‌بندی';
 
   @override
-  String csvImportMerchantsN(int count) => 'وارد کردن $count فروشگاه یا طرف‌حساب';
+  String csvImportMerchantsN(int count) => 'وارد کردن ${formatDigits(count)} فروشگاه یا طرف‌حساب';
 
   @override
   String get csvPreviewNoteNames => 'تا زمان تأیید، چیزی ذخیره نمی‌شود. نام‌هایی که از قبل در فهرست دارید، بدون توجه به بزرگی و کوچکی حروف نادیده گرفته می‌شوند.';
@@ -1352,7 +1342,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get csvImporting => 'در حال وارد کردن…';
 
   @override
-  String csvImportingDetail(int count) => '$count ردیف. موارد تکراری و نامعتبر رد می‌شوند.';
+  String csvImportingDetail(int count) => '${formatDigits(count)} ردیف. موارد تکراری و نامعتبر رد می‌شوند.';
 
   @override
   String get csvImportComplete => 'وارد کردن کامل شد';
@@ -1394,7 +1384,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get importAction => 'جایگزینی';
 
   @override
-  String importDone(int count) => '$count مورد بازیابی شد.';
+  String importDone(int count) => '${formatDigits(count)} مورد بازیابی شد.';
 
   @override
   String get backupNotJson => 'این فایل JSON معتبر نیست؛ هیچ تغییری اعمال نشد.';
@@ -1436,7 +1426,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get repeatPasswordLabel => 'تکرار گذرواژه';
 
   @override
-  String passwordTooShort(int min) => 'حداقل $min نویسه وارد کنید';
+  String passwordTooShort(int min) => 'حداقل ${formatDigits(min)} نویسه وارد کنید';
 
   @override
   String get passwordsDontMatch => 'گذرواژه‌ها یکسان نیستند';
@@ -1478,10 +1468,10 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get autoBackupFolderUnusable => 'Pocket Sense نمی‌تواند در این پوشه بنویسد. در اندروید پوشه‌ای از Documents یا Download انتخاب کنید.';
 
   @override
-  String wrongPin(int remaining) => 'رمز نادرست است. تلاش‌های باقی‌مانده: $remaining';
+  String wrongPin(int remaining) => 'رمز نادرست است. تلاش‌های باقی‌مانده: ${formatDigits(remaining)}';
 
   @override
-  String tooManyAttempts(int seconds) => 'تلاش‌های ناموفق زیاد است. $seconds ثانیه دیگر دوباره تلاش کنید.';
+  String tooManyAttempts(int seconds) => 'تلاش‌های ناموفق زیاد است. ${formatDigits(seconds)} ثانیه دیگر دوباره تلاش کنید.';
 
   @override
   String get forgotPinBody => 'رمز قابل بازیابی نیست. تنها راه ورود دوباره، پاک کردن همه اطلاعات این دستگاه و شروع مجدد است. پس از آن می‌توانید فایل پشتیبان را بازیابی کنید.';
@@ -1607,7 +1597,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get syncUnpairBody => 'اطلاعات در هر دو دستگاه باقی می‌ماند؛ فقط اشتراک تغییرات متوقف می‌شود.';
 
   @override
-  String syncArrived(int count, String name) => '$count تغییر از $name';
+  String syncArrived(int count, String name) => '${formatDigits(count)} تغییر از $name';
 
   @override
   String get importConfirmSynced => 'دستگاه‌های همگام‌شده در همگام‌سازی بعدی همین اطلاعات را دریافت می‌کنند.';
@@ -1634,7 +1624,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get deleteLoanTitle => 'این وام حذف شود؟';
 
   @override
-  String deleteLoanBody(int count) => '$count تراکنش مرتبط با این وام نیز حذف می‌شود.';
+  String deleteLoanBody(int count) => '${formatDigits(count)} تراکنش مرتبط با این وام نیز حذف می‌شود.';
 
   @override
   String get noSettledLoans => 'وام تسویه‌شده‌ای وجود ندارد';
@@ -1652,7 +1642,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get reminderSameDayDueTime => 'در روز سررسید و در ساعت تعیین‌شده';
 
   @override
-  String reminderDaysBefore(int days) => '$days روز قبل';
+  String reminderDaysBefore(int days) => '${formatDigits(days)} روز قبل';
 
   @override
   String get reminderWeekBefore => 'یک هفته قبل';
@@ -1670,10 +1660,10 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get reminderCreate => 'ایجاد تراکنش';
 
   @override
-  String reminderWhen(int days) => '$days روز تا سررسید';
+  String reminderWhen(int days) => '${formatDigits(days)} روز تا سررسید';
 
   @override
-  String reminderLate(int days) => '$days روز از سررسید گذشته است';
+  String reminderLate(int days) => '${formatDigits(days)} روز از سررسید گذشته است';
 
   @override
   String reminderRecurring(String name, String when) => 'موعد $name فرا رسیده است ($when). بخش تکرارشونده‌ها را بررسی کنید.';
@@ -1713,12 +1703,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
 
   @override
   String widgetStyleName(String style) => switch (style) {
-    'leather' => 'کیف چرمی',
-    'coins' => 'سکه‌ها',
-    'lcd' => 'نمایشگر جیبی',
-    'receipt' => 'رسید',
-    'plain' => 'ساده',
-    _ => style,
+    'leather' => 'کیف چرمی', 'coins' => 'سکه‌ها', 'lcd' => 'نمایشگر جیبی', 'receipt' => 'رسید', 'plain' => 'ساده', _ => style,
   };
 
   @override
@@ -1726,15 +1711,11 @@ class AppLocalizationsFa extends AppLocalizationsEn {
 
   @override
   String accountKind(String kind) => switch (kind) {
-    'bank' => 'بانکی',
-    'savings' => 'پس‌انداز',
-    'card' => 'کارت',
-    'ewallet' => 'کیف پول الکترونیکی',
-    _ => 'نقدی',
+    'bank' => 'بانکی', 'savings' => 'پس‌انداز', 'card' => 'کارت', 'ewallet' => 'کیف پول الکترونیکی', _ => 'نقدی',
   };
 
   @override
-  String accountEntries(int count) => '$count ثبت';
+  String accountEntries(int count) => '${formatDigits(count)} ثبت';
 
   @override
   String transferBelowZero(String name) => 'این انتقال موجودی $name را منفی می‌کند. همچنان می‌توانید ادامه دهید.';
@@ -1770,7 +1751,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String closeAccountOwes(String name, String amount) => 'حساب $name مبلغ $amount بدهکار است. آن را از حساب زیر پرداخت کنید:';
 
   @override
-  String closeAccountRecurring(int count) => '$count مورد تکرارشونده این حساب نیز منتقل می‌شود.';
+  String closeAccountRecurring(int count) => '${formatDigits(count)} مورد تکرارشونده این حساب نیز منتقل می‌شود.';
 
   @override
   String get closeAccountKeeps => 'تراکنش‌های حساب در تاریخچه و نمودارها باقی می‌مانند. می‌توانید آن را از تنظیمات ← حساب‌ها دوباره باز کنید.';
@@ -1782,7 +1763,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String deleteAccountTitle(String name) => 'حساب $name حذف شود؟';
 
   @override
-  String deleteAccountBody(int count) => 'هیچ‌کدام از اطلاعات حذف نمی‌شوند؛ موجودی اولیه و انتقال‌ها به حساب انتخاب‌شده منتقل می‌شوند. تعداد ثبت‌ها: $count';
+  String deleteAccountBody(int count) => 'هیچ‌کدام از اطلاعات حذف نمی‌شوند؛ موجودی اولیه و انتقال‌ها به حساب انتخاب‌شده منتقل می‌شوند. تعداد ثبت‌ها: ${formatDigits(count)}';
 
   @override
   String get deleteAccountNoUndo => 'این کار در این دستگاه و دستگاه‌های جفت‌شده قابل بازگشت نیست. اگر دیگر از حساب استفاده نمی‌کنید، بهتر است آن را ببندید.';
@@ -1803,10 +1784,10 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get catCirclePayouts => 'دریافتی‌های صندوق';
 
   @override
-  String circleRoundsRange(int max) => 'از ۲ تا $max';
+  String circleRoundsRange(int max) => 'از ۲ تا ${formatDigits(max)}';
 
   @override
-  String circleTurnRange(int rounds) => 'از ۱ تا $rounds';
+  String circleTurnRange(int rounds) => 'از ۱ تا ${formatDigits(rounds)}';
 
   @override
   String get noCirclesHint => 'صندوق‌های پس‌اندازی را که عضو آن‌ها هستید، پرداخت هر نوبت و زمان دریافت سهم خود را پیگیری کنید.';
@@ -1818,10 +1799,10 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get youOweCircle => 'شما به صندوق بدهکارید';
 
   @override
-  String circleRoundOf(int round, int rounds) => 'نوبت $round از $rounds';
+  String circleRoundOf(int round, int rounds) => 'نوبت ${formatDigits(round)} از ${formatDigits(rounds)}';
 
   @override
-  String circleTerms(String amount, int rounds, String frequency) => '$amount × $rounds · $frequency';
+  String circleTerms(String amount, int rounds, String frequency) => '$amount × ${formatDigits(rounds)} · $frequency';
 
   @override
   String circleTurnOn(String date) => 'نوبت شما: $date';
@@ -1887,16 +1868,16 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String circleNextReminder(String time) => 'یادآوری پرداخت بعدی: $time';
 
   @override
-  String countdownDays(int count) => '$count روز';
+  String countdownDays(int count) => '${formatDigits(count)} روز';
 
   @override
-  String countdownHours(int count) => '$count ساعت';
+  String countdownHours(int count) => '${formatDigits(count)} ساعت';
 
   @override
-  String countdownMinutes(int count) => '$count دقیقه';
+  String countdownMinutes(int count) => '${formatDigits(count)} دقیقه';
 
   @override
-  String countdownSeconds(int count) => '$count ثانیه';
+  String countdownSeconds(int count) => '${formatDigits(count)} ثانیه';
 
   @override
   String get countdownSeparator => '، ';
@@ -1923,7 +1904,7 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get stillGoingOut => 'پرداختی‌های پیش رو';
 
   @override
-  String calendarOverdueCount(int count) => '$count مورد از سررسید گذشته است';
+  String calendarOverdueCount(int count) => '${formatDigits(count)} مورد از سررسید گذشته است';
 
   @override
   String deleteSubcategoryBody(String parent) => 'تراکنش‌ها و موارد تکرارشونده آن به دسته‌بندی $parent منتقل می‌شوند. بودجه آن حذف خواهد شد. این کار قابل بازگشت نیست.';
@@ -1936,4 +1917,10 @@ class AppLocalizationsFa extends AppLocalizationsEn {
 
   @override
   String get csvRuleParent => 'parent: اختیاری؛ نام دسته‌بندی اصلی هم‌نوع که این دسته زیرمجموعه آن است.';
+
+  @override
+  String currencyName(String code) => 'واحد پول $code';
+
+  @override
+  String get widgetChooseTitle => 'حساب مورد استفاده در این ابزارک';
 }
