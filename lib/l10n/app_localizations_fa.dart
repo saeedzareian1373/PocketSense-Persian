@@ -10,6 +10,13 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get appTitle => 'پاکت‌سنس';
 
   @override
+  String currencyName(String code) => switch (code) {
+    'IRR' => 'ریال ایران',
+    'IRT' => 'تومان ایران',
+    _ => 'واحد پول $code',
+  };
+
+  @override
   String get cancel => 'لغو';
 
   @override
@@ -1204,7 +1211,13 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get catBonus => 'پاداش';
 
   @override
-  String themeName(String theme) => '{theme, select, system{پیش‌فرض دستگاه} light{روشن} dark{تیره} black{مشکی (AMOLED)} other{$theme}}';
+  String themeName(String theme) => switch (theme) {
+    'system' => 'پیش‌فرض دستگاه',
+    'light' => 'روشن',
+    'dark' => 'تیره',
+    'black' => 'مشکی (AMOLED)',
+    _ => theme,
+  };
 
   @override
   String get voiceDownloading => 'در حال دریافت مدل تشخیص گفتار…';
@@ -1699,13 +1712,26 @@ class AppLocalizationsFa extends AppLocalizationsEn {
   String get widgetStamp => 'پنهان';
 
   @override
-  String widgetStyleName(String style) => '{style, select, leather{کیف چرمی} coins{سکه‌ها} lcd{نمایشگر جیبی} receipt{رسید} plain{ساده} other{$style}}';
+  String widgetStyleName(String style) => switch (style) {
+    'leather' => 'کیف چرمی',
+    'coins' => 'سکه‌ها',
+    'lcd' => 'نمایشگر جیبی',
+    'receipt' => 'رسید',
+    'plain' => 'ساده',
+    _ => style,
+  };
 
   @override
   String accountClosedName(String name) => '$name (بسته)';
 
   @override
-  String accountKind(String kind) => '{kind, select, bank{بانکی} savings{پس‌انداز} card{کارت} ewallet{کیف پول الکترونیکی} other{نقدی}}';
+  String accountKind(String kind) => switch (kind) {
+    'bank' => 'بانکی',
+    'savings' => 'پس‌انداز',
+    'card' => 'کارت',
+    'ewallet' => 'کیف پول الکترونیکی',
+    _ => 'نقدی',
+  };
 
   @override
   String accountEntries(int count) => '$count ثبت';
