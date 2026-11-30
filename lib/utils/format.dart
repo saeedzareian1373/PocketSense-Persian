@@ -16,7 +16,7 @@ const filsPerDinar = 1000;
 class Currency {
   const Currency(this.code, [this.arabic, this.fixedDecimals]);
 
-  /// ISO 4217; written before the amount in English: "USD 12.50".
+  /// ISO 4217 code, or a local extension such as IRT; shown before amounts in English.
   final String code;
 
   /// Written after the amount in Arabic, e.g. "د.أ"; the code if null.
@@ -35,7 +35,7 @@ class Currency {
 /// Arab currencies first, then the most used elsewhere. None needs more than
 /// 3 decimals, the most a fils amount holds.
 const currencies = [
-  Currency('IRR', 'ریال', 0), Currency('IRT', 'تومان', 0),
+  // Keep the original default (JOD) first; the Iranian units are optional.
   Currency('JOD', 'د.أ'), Currency('SAR', 'ر.س'), Currency('AED', 'د.إ'), Currency('KWD', 'د.ك'), //
   Currency('QAR', 'ر.ق'), Currency('BHD', 'د.ب'), Currency('OMR', 'ر.ع'), Currency('EGP', 'ج.م'), //
   Currency('IQD', 'د.ع'), Currency('LBP', 'ل.ل'), Currency('SYP', 'ل.س'), Currency('MAD', 'د.م'), //
@@ -55,6 +55,7 @@ const currencies = [
   Currency('UGX'), Currency('TZS'), Currency('RWF'), Currency('GHS'), Currency('XOF'), Currency('XAF'), //
   Currency('ZMW'), Currency('MUR'), Currency('DOP'), Currency('GTQ'), Currency('CRC'), Currency('UYU'), //
   Currency('BOB'),
+  Currency('IRR', 'ریال', 0), Currency('IRT', 'تومان', 0),
 ];
 
 /// What amounts are shown in. AppSettings sets it before the app starts.
