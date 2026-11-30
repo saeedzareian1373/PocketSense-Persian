@@ -102,7 +102,7 @@ void main() {
     tearDown(() => appCurrency = currencies.first);
 
     test('decimals follow the currency: 2 for USD, 0 for JPY, 3 for KWD', () {
-      expect([for (final c in ['USD', 'JPY', 'KWD', 'JOD']) Currency.byCode(c)!.decimals], [2, 0, 3, 3]);
+      expect([for (final c in ['USD', 'JPY', 'KWD', 'JOD', 'IRR', 'IRT']) Currency.byCode(c)!.decimals], [2, 0, 3, 3, 0, 0]);
     });
 
     test('formatMoney: the code in English, the Arabic symbol or the code in Arabic', () {
@@ -125,16 +125,26 @@ void main() {
       expect(parseAmount('1500.5'), isNull);
     });
 
+    test('Iranian rial and toman are available as whole-unit currencies', () {
+      appCurrency = Currency.byCode('IRR')!;
+      expect(formatMoney(1250000, locale: 'fa'), '\\u20661,250\\u2069\\u00A0ریال');
+      expect(parseAmount('1250'), 1250000);
+      expect(parseAmount('1250.5'), isNull);
+      appCurrency = Currency.byCode('IRT')!;
+      expect(formatMoney(1250000, locale: 'fa'), '\\u20661,250\\u2069\\u00A0تومان');
+      expect(parseAmount('1250.5'), isNull);
+    });
+
     test('every currency on offer fits in fils', () {
       for (final c in currencies) {
         expect(c.decimals, lessThanOrEqualTo(3), reason: c.code);
       }
       expect(currencies.map((c) => c.code).toSet(), hasLength(currencies.length));
-      expect(currencies, hasLength(100), reason: 'the README and store text say 100');
+      expect(currencies, hasLength(102), reason: '100 international currencies plus Iranian rial and toman');
     });
 
     test('every currency on offer has a name in each language, not just its code', () {
-      for (final locale in const [Locale('en'), Locale('ar')]) {
+      for (final locale in const [Locale('en'), Locale('ar'), Locale('fa')]) {
         final l = lookupAppLocalizations(locale);
         for (final c in currencies) {
           expect(l.currencyName(c.code), isNot(c.code), reason: '${c.code} in $locale');
@@ -156,6 +166,34 @@ void main() {
     test('Arabic: day first, no English comma', () {
       AppSettings.applyToIntl(const Locale('ar'));
       expect(formatDate(DateTime(2026, 10, 1)), '1 أكتوبر 2026');
+    });
+
+    test('Persian: Jalali calendar and selectable digits', () {
+      AppSettings.applyToIntl(const Locale('fa'));
+      usePersianDigits = false;
+      expect(formatDate(DateTime(2026, 12, 1)), '10 آذر 1405');
+      usePersianDigits = true;
+      expect(formatDate(DateTime(2026, 12, 1)), '۱۰ آذر ۱۴۰۵');
+    });
+  });
+
+  group('Persian digit preference', () {
+    tearDown(() {
+      usePersianDigits = false;
+      appCurrency = currencies.first;
+    });
+
+    test('formats money and compact amounts in Persian digits when enabled', () {
+      usePersianDigits = true;
+      appCurrency = Currency.byCode('IRR')!;
+      expect(formatMoney(1250000, locale: 'fa'), '\\u2066۱٬۲۵۰\\u2069\\u00A0ریال');
+      expect(compactAmount(1500), '۱٫۵k');
+      expect(amountToInput(12000), '۱۲');
+    });
+
+    test('keeps Latin digits when the preference is off', () {
+      usePersianDigits = false;
+      expect(formatDigits(123456), '123456');
     });
   });
 
