@@ -14,7 +14,7 @@ const filsPerDinar = 1000;
 /// A currency amounts can be shown in. One for all of the app's data: no
 /// exchange rates, which would need the internet.
 class Currency {
-  const Currency(this.code, [this.arabic]);
+  const Currency(this.code, [this.arabic, this.fixedDecimals]);
 
   /// ISO 4217; written before the amount in English: "USD 12.50".
   final String code;
@@ -22,9 +22,12 @@ class Currency {
   /// Written after the amount in Arabic, e.g. "د.أ"; the code if null.
   final String? arabic;
 
+  /// Optional display precision override for local currencies such as IRR and IRT.
+  final int? fixedDecimals;
+
   /// Decimal places in everyday use (CLDR, via intl): 3 for JOD, 2 for USD,
   /// 0 for JPY.
-  int get decimals => currencyFractionDigits[code] ?? currencyFractionDigits['DEFAULT']!;
+  int get decimals => fixedDecimals ?? currencyFractionDigits[code] ?? currencyFractionDigits['DEFAULT']!;
 
   static Currency? byCode(Object? code) => currencies.where((c) => c.code == code).firstOrNull;
 }
@@ -32,6 +35,7 @@ class Currency {
 /// Arab currencies first, then the most used elsewhere. None needs more than
 /// 3 decimals, the most a fils amount holds.
 const currencies = [
+  Currency('IRR', 'ریال', 0), Currency('IRT', 'تومان', 0),
   Currency('JOD', 'د.أ'), Currency('SAR', 'ر.س'), Currency('AED', 'د.إ'), Currency('KWD', 'د.ك'), //
   Currency('QAR', 'ر.ق'), Currency('BHD', 'د.ب'), Currency('OMR', 'ر.ع'), Currency('EGP', 'ج.م'), //
   Currency('IQD', 'د.ع'), Currency('LBP', 'ل.ل'), Currency('SYP', 'ل.س'), Currency('MAD', 'د.م'), //
