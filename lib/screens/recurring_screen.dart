@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../data/repo.dart';
 import '../l10n/l10n.dart';
@@ -9,6 +8,7 @@ import '../utils/format.dart';
 import '../utils/platform.dart';
 import '../utils/recurring.dart';
 import '../widgets/category_field.dart';
+import '../widgets/app_date_picker.dart';
 import '../widgets/amount_field.dart';
 import '../widgets/state_views.dart';
 import '../widgets/data_aware.dart';
@@ -206,7 +206,7 @@ class _RecurringScreenState extends State<RecurringScreen> with DataAware {
               DataCell(Text(formatFrequency(l, r.frequency), style: const TextStyle(fontSize: 13))),
               DataCell(Text(r.categoryName ?? '—', style: const TextStyle(fontSize: 13))),
               DataCell(Align(alignment: AlignmentDirectional.centerEnd, child: Text(formatMoney(r.amountFils, showSign: _isIncome(r)), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: _isIncome(r) ? Theme.of(context).income : null)))),
-              DataCell(Text(r.active ? DateFormat.yMMMd().format(next) : '—', style: const TextStyle(fontSize: 13))),
+              DataCell(Text(r.active ? formatDate(next) : '—', style: const TextStyle(fontSize: 13))),
               DataCell(r.active
                   ? Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -324,7 +324,7 @@ class _RecurringDialogState extends State<_RecurringDialog> {
   var _autovalidate = AutovalidateMode.disabled;
 
   Future<void> _pickAnchor() async {
-    final picked = await showDatePicker(
+    final picked = await pickAppDate(
       context: context,
       initialDate: _anchor,
       firstDate: DateTime(2000),
@@ -420,7 +420,7 @@ class _RecurringDialogState extends State<_RecurringDialog> {
             borderRadius: BorderRadius.circular(4),
             child: InputDecorator(
               decoration: InputDecoration(labelText: l.firstDueDate, suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18)),
-              child: Text(DateFormat.yMMMd().format(_anchor)),
+              child: Text(formatDate(_anchor)),
             ),
           ),
           const SizedBox(height: 16),
