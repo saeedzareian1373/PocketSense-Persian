@@ -9,7 +9,7 @@
 ![Platforms: Android, Linux, Windows](https://img.shields.io/badge/platforms-Android%20%7C%20Linux%20%7C%20Windows-green)
 ![No internet](https://img.shields.io/badge/network-local%20only-lightgrey)
 
-A private personal finance tracker for Android, Linux and Windows. It works fully offline, in English and Arabic, in any of 100 currencies.
+A private personal finance tracker for Android, Linux and Windows. It works fully offline, in English and Arabic, in any of 102 currencies.
 
 There is no sign-up and no server. Your data stays in an encrypted database on your device. It leaves only as a backup or CSV file you export (backups are encrypted unless you choose otherwise), or, if you turn on sync, encrypted to your own paired devices on your Wi-Fi.
 
