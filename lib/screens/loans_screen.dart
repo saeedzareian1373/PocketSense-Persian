@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../data/repo.dart';
 import '../l10n/l10n.dart';
@@ -8,6 +7,7 @@ import '../security/amount_privacy.dart';
 import '../utils/format.dart';
 import '../utils/platform.dart';
 import '../widgets/amount_field.dart';
+import '../widgets/app_date_picker.dart';
 import '../widgets/data_aware.dart';
 import '../widgets/reminder_countdown.dart';
 import '../widgets/reminder_field.dart';
@@ -521,7 +521,7 @@ class _LoanScreenState extends State<LoanScreen> with DataAware {
     final repayments = _entries.where((t) => t.type == loan.repaymentType).toList();
     final overdue = loan.overdue(todayDate());
     final dates = [
-      if (loan.date != null) DateFormat.yMMMd().format(loan.date!),
+      if (loan.date != null) formatDate(loan.date!),
       if (loan.dueDate != null) l.dueOn(formatDate(loan.dueDate!)),
     ].join(' · ');
     return Scaffold(
@@ -559,7 +559,7 @@ class _LoanScreenState extends State<LoanScreen> with DataAware {
           for (final t in repayments)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(DateFormat.yMMMd().format(t.date)),
+              title: Text(formatDate(t.date)),
               trailing: Text(formatMoney(t.amountFils), style: theme.textTheme.bodyLarge),
             ),
       ]),
@@ -598,7 +598,7 @@ class DateField extends StatelessWidget {
     final today = todayDate();
     final v = value;
     String text() {
-      final day = DateFormat.yMMMEd().format(v!);
+      final day = formatDate(v!);
       return switch (v.difference(today).inDays) { 0 => l.dateToday(day), -1 => l.dateYesterday(day), _ => day };
     }
 
@@ -608,7 +608,7 @@ class DateField extends StatelessWidget {
         // Widened to take in the date shown: an imported one from 1999 would
         // otherwise trip the picker's own range check.
         final initial = v ?? today, first = DateTime(2000), last = lastDate ?? DateTime(today.year + 10, 12, 31);
-        final picked = await showDatePicker(
+        final picked = await pickAppDate(
             context: context,
             initialDate: initial,
             firstDate: initial.isBefore(first) ? initial : first,

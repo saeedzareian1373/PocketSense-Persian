@@ -20,6 +20,7 @@ class AppSettings {
   AppSettings._();
 
   static const _localeKey = 'locale';
+  static const _persianDigitsKey = 'numbers.persian';
   static const _onboardingKey = 'onboarding.step';
   static const _autoDirKey = 'autoBackup.dir';
   static const _autoLastKey = 'autoBackup.last';
@@ -41,6 +42,9 @@ class AppSettings {
 
   /// The chosen UI language, or null to follow the system.
   static final ValueNotifier<Locale?> locale = ValueNotifier(null);
+
+  /// Whether to render Western digits as Persian digits in all formatted values.
+  static final ValueNotifier<bool> persianDigits = ValueNotifier(false);
 
   static final theme = ValueNotifier(AppTheme.system);
 
@@ -101,6 +105,8 @@ class AppSettings {
     try {
       final code = await _prefs.getString(_localeKey);
       locale.value = AppLocalizations.supportedLocales.where((l) => l.languageCode == code).firstOrNull;
+      persianDigits.value = await _prefs.getBool(_persianDigitsKey) ?? false;
+      usePersianDigits = persianDigits.value;
       theme.value = AppTheme.values.asNameMap()[await _prefs.getString(_themeKey)] ?? AppTheme.system;
       onboardingStep = await _prefs.getInt(_onboardingKey) ?? 0;
       autoBackup.value = (
@@ -230,6 +236,12 @@ class AppSettings {
   static Future<void> setTheme(AppTheme value) async {
     theme.value = value;
     await _prefs.setString(_themeKey, value.name);
+  }
+
+  static Future<void> setPersianDigits(bool value) async {
+    persianDigits.value = value;
+    usePersianDigits = value;
+    await _prefs.setBool(_persianDigitsKey, value);
   }
 
   static Future<void> setLocale(Locale? value) async {

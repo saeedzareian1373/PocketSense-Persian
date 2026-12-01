@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' show DateFormat;
 
 import '../data/repo.dart';
 import '../l10n/l10n.dart';
@@ -8,6 +7,7 @@ import '../security/amount_privacy.dart';
 import '../settings/manage_accounts_screen.dart';
 import '../utils/format.dart';
 import '../widgets/amount_field.dart';
+import '../widgets/app_date_picker.dart';
 import '../widgets/data_aware.dart';
 import '../widgets/state_views.dart';
 import '../settings/app_style.dart';
@@ -200,7 +200,7 @@ class _AccountScreenState extends State<AccountScreen> with DataAware {
               child: Icon(t.type == 'income' ? Icons.arrow_upward : Icons.arrow_downward, size: 18, color: t.type == 'income' ? Theme.of(context).income : null),
             ),
             title: Text(t.description.isEmpty ? (t.merchant ?? (t.type == 'income' ? l.income : l.expense)) : t.description),
-            subtitle: Text([?t.merchant, DateFormat.MMMd().format(t.date)].join(' · ')),
+            subtitle: Text([?t.merchant, formatDate(t.date)].join(' · ')),
             trailing: Text(formatMoney(t.type == 'income' ? t.amountFils : -t.amountFils, showSign: t.type == 'income'),
                 style: TextStyle(fontWeight: FontWeight.w600, color: t.type == 'income' ? Theme.of(context).income : null)),
           ),
@@ -211,7 +211,7 @@ class _AccountScreenState extends State<AccountScreen> with DataAware {
           tile: ListTile(
             leading: CircleAvatar(backgroundColor: theme.colorScheme.primaryContainer, child: Icon(Icons.swap_horiz, size: 18, color: theme.colorScheme.onPrimaryContainer)),
             title: Text(t.fromId == a.id ? l.transferToAccount(_names[t.toId] ?? '—') : l.transferFromAccount(_names[t.fromId] ?? '—')),
-            subtitle: Text([l.transfer, ?t.note, DateFormat.MMMd().format(t.date)].join(' · ')),
+            subtitle: Text([l.transfer, ?t.note, formatDate(t.date)].join(' · ')),
             trailing: Text(formatMoney(t.fromId == a.id ? -t.amountFils : t.amountFils, showSign: t.toId == a.id),
                 style: TextStyle(fontWeight: FontWeight.w600, color: theme.colorScheme.primary)),
             onTap: () => showTransferSheet(context, existing: t),
@@ -422,12 +422,12 @@ class _TransferSheetState extends State<_TransferSheet> {
               const SizedBox(height: 12),
               InkWell(
                 onTap: () async {
-                  final picked = await showDatePicker(context: context, initialDate: _date, firstDate: DateTime(2000), lastDate: DateTime(2100));
+                  final picked = await pickAppDate(context: context, initialDate: _date, firstDate: DateTime(2000), lastDate: DateTime(2100));
                   if (picked != null) setState(() => _date = picked);
                 },
                 child: InputDecorator(
                   decoration: InputDecoration(labelText: l.date, suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18)),
-                  child: Text(DateFormat.yMMMd().format(_date)),
+                  child: Text(formatDate(_date)),
                 ),
               ),
               const SizedBox(height: 12),

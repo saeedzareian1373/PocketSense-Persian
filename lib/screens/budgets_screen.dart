@@ -37,9 +37,14 @@ class _BudgetsScreenState extends State<BudgetsScreen> with DataAware {
   }
 
   // "This week · Sep 22 – 28" / "This month · September"
-  static String _periodLabel(AppLocalizations l, String period, DateTime start, DateTime end) => period == 'weekly'
-      ? l.periodThisWeek('${DateFormat.MMMd().format(start)} – ${start.month == end.month ? DateFormat.d().format(end) : DateFormat.MMMd().format(end)}')
-      : l.periodThisMonth(DateFormat.MMMM().format(start));
+  static String _periodLabel(AppLocalizations l, String period, DateTime start, DateTime end) {
+    final range = Intl.getCurrentLocale().startsWith('fa')
+        ? '${formatDayMonth(start)} – ${formatDayMonth(end)}'
+        : '${DateFormat.MMMd().format(start)} – ${start.month == end.month ? DateFormat.d().format(end) : DateFormat.MMMd().format(end)}';
+    return period == 'weekly'
+        ? l.periodThisWeek(range)
+        : l.periodThisMonth(formatMonth(start));
+  }
 
   Future<void> _load() async {
     setState(() {

@@ -3,6 +3,8 @@ import 'dart:ui' show Color;
 import 'package:intl/intl.dart';
 import 'package:intl/number_symbols_data.dart' show currencyFractionDigits;
 
+import 'jalali_date.dart';
+
 // Money is stored everywhere as integer thousandths of the main unit, "fils"
 // as in 1 JOD = 1000 fils, whatever the currency. Sums never pick up
 // floating-point error, and switching currency relabels amounts without
@@ -12,17 +14,20 @@ const filsPerDinar = 1000;
 /// A currency amounts can be shown in. One for all of the app's data: no
 /// exchange rates, which would need the internet.
 class Currency {
-  const Currency(this.code, [this.arabic]);
+  const Currency(this.code, [this.arabic, this.fixedDecimals]);
 
-  /// ISO 4217; written before the amount in English: "USD 12.50".
+  /// ISO 4217 code, or a local extension such as IRT; shown before amounts in English.
   final String code;
 
   /// Written after the amount in Arabic, e.g. "د.أ"; the code if null.
   final String? arabic;
 
+  /// Optional display precision override for local currencies such as IRR and IRT.
+  final int? fixedDecimals;
+
   /// Decimal places in everyday use (CLDR, via intl): 3 for JOD, 2 for USD,
   /// 0 for JPY.
-  int get decimals => currencyFractionDigits[code] ?? currencyFractionDigits['DEFAULT']!;
+  int get decimals => fixedDecimals ?? currencyFractionDigits[code] ?? currencyFractionDigits['DEFAULT']!;
 
   static Currency? byCode(Object? code) => currencies.where((c) => c.code == code).firstOrNull;
 }
@@ -30,6 +35,7 @@ class Currency {
 /// Arab currencies first, then the most used elsewhere. None needs more than
 /// 3 decimals, the most a fils amount holds.
 const currencies = [
+  // Keep the original default (JOD) first; the Iranian units are optional.
   Currency('JOD', 'د.أ'), Currency('SAR', 'ر.س'), Currency('AED', 'د.إ'), Currency('KWD', 'د.ك'), //
   Currency('QAR', 'ر.ق'), Currency('BHD', 'د.ب'), Currency('OMR', 'ر.ع'), Currency('EGP', 'ج.م'), //
   Currency('IQD', 'د.ع'), Currency('LBP', 'ل.ل'), Currency('SYP', 'ل.س'), Currency('MAD', 'د.م'), //
@@ -49,16 +55,32 @@ const currencies = [
   Currency('UGX'), Currency('TZS'), Currency('RWF'), Currency('GHS'), Currency('XOF'), Currency('XAF'), //
   Currency('ZMW'), Currency('MUR'), Currency('DOP'), Currency('GTQ'), Currency('CRC'), Currency('UYU'), //
   Currency('BOB'),
+  Currency('IRR', 'ریال', 0), Currency('IRT', 'تومان', 0),
 ];
 
 /// What amounts are shown in. AppSettings sets it before the app starts.
 Currency appCurrency = currencies.first;
 
+/// Shared display preference; persisted by AppSettings. Input parsing accepts
+/// either digit set regardless of this display choice.
+bool usePersianDigits = false;
+
+String formatDigits(Object value) {
+  final text = value.toString();
+  if (!usePersianDigits) return text;
+  const western = '0123456789';
+  const persian = '۰۱۲۳۴۵۶۷۸۹';
+  return text.replaceAllMapped(RegExp(r'[0-9]'), (m) => persian[western.indexOf(m[0]!)]);
+}
+
 /// Hide amounts: every amount reads ••• (no digits, no sign) until revealed.
 /// Set by AmountPrivacy, which also rebuilds the app when it changes.
 bool maskAmounts = false;
 
-bool _arabic(String? locale) => (locale ?? Intl.getCurrentLocale()).startsWith('ar');
+bool _arabic(String? locale) {
+  final code = locale ?? Intl.getCurrentLocale();
+  return code.startsWith('ar') || code.startsWith('fa');
+}
 
 /// Latin digits in both languages (what banks and shops in the region
 /// print), so the pattern always uses 'en' number symbols regardless of the
@@ -77,14 +99,15 @@ String formatMoney(int? fils, {bool showSign = false, String? locale, bool showH
   final mask = maskAmounts && !showHidden;
   final sign = mask ? '' : (fils < 0 ? '-' : (showSign ? '+' : ''));
   final n = mask ? '•••' : _number(c.decimals).format(fils.abs() / filsPerDinar);
-  return _arabic(locale) ? '\u2066$sign$n\u2069\u00A0${c.arabic ?? c.code}' : '$sign${c.code}\u00A0$n';
+  final formatted = _arabic(locale) ? '\u2066$sign$n\u2069\u00A0${c.arabic ?? c.code}' : '$sign${c.code}\u00A0$n';
+  return formatDigits(formatted);
 }
 
 /// Short axis label without the currency, e.g. "1.5k" or "250".
 String compactAmount(double dinars) {
   if (maskAmounts) return '•••';
   String trim(double v) => v == v.roundToDouble() ? '${v.toInt()}' : v.toStringAsFixed(1);
-  return dinars >= 1000 ? '${trim(dinars / 1000)}k' : trim(dinars);
+  return formatDigits(dinars >= 1000 ? '${trim(dinars / 1000)}k' : trim(dinars));
 }
 
 /// The currency label for an amount field: a prefix in English, a suffix in
@@ -138,12 +161,35 @@ int? parseAmount(String input, {int? decimals}) {
 String amountToInput(int fils) {
   final whole = fils ~/ filsPerDinar;
   final frac = (fils % filsPerDinar).toString().padLeft(3, '0').replaceFirst(RegExp(r'0+$'), '');
-  return frac.isEmpty ? '$whole' : '$whole.$frac';
+  return formatDigits(frac.isEmpty ? '$whole' : '$whole.$frac');
 }
 
 // A skeleton, not a fixed pattern: day/month order and punctuation follow
 // the locale (Arabic reads "1 أكتوبر 2026", not "أكتوبر 1, 2026").
-String formatDate(DateTime d) => DateFormat.yMMMd().format(d);
+String formatDate(DateTime d) {
+  if (Intl.getCurrentLocale().startsWith('fa')) {
+    final j = JalaliDate.fromGregorian(d);
+    return formatDigits('${j.day} ${JalaliDate.monthNames[j.month - 1]} ${j.year}');
+  }
+  return formatDigits(DateFormat.yMMMd().format(d));
+}
+
+String formatYear(DateTime d) => formatDigits(
+    Intl.getCurrentLocale().startsWith('fa') ? JalaliDate.fromGregorian(d).year : DateFormat.y().format(d));
+
+String formatMonth(DateTime d) => Intl.getCurrentLocale().startsWith('fa')
+    ? JalaliDate.monthNames[JalaliDate.fromGregorian(d).month - 1]
+    : formatDigits(DateFormat.MMM().format(d));
+
+String formatYearMonth(DateTime d) => '${formatMonth(d)} ${formatYear(d)}';
+
+String formatDayMonth(DateTime d) {
+  if (Intl.getCurrentLocale().startsWith('fa')) {
+    final j = JalaliDate.fromGregorian(d);
+    return formatDigits('${j.day} ${JalaliDate.monthNames[j.month - 1]}');
+  }
+  return formatDigits(DateFormat.MMMd().format(d));
+}
 
 /// Today at midnight, local time.
 DateTime todayDate() {

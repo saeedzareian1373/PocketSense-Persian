@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../data/repo.dart';
 import '../l10n/l10n.dart';
@@ -397,9 +396,8 @@ class _TransactionsScreenState extends State<TransactionsScreen> with DataAware 
             DataColumn(label: SizedBox(width: 72)),
           ],
           rows: _items.map((t) {
-            final fmt = DateFormat.yMMMd();
             return DataRow(cells: [
-              DataCell(Text(fmt.format(t.date), style: const TextStyle(fontSize: 13))),
+              DataCell(Text(formatDate(t.date), style: const TextStyle(fontSize: 13))),
               DataCell(Text(t.description.isNotEmpty ? t.description : (t.merchant ?? context.l10n.transactionFallback), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500), overflow: TextOverflow.ellipsis, maxLines: 1)),
               DataCell(Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2), decoration: BoxDecoration(color: _catColor(t).withValues(alpha: 0.12), borderRadius: BorderRadius.circular(6)), child: Text(t.categoryName ?? l.uncategorized, style: TextStyle(fontSize: 12, color: _catColor(t))))),
               DataCell(Text(t.merchant ?? '—', style: const TextStyle(fontSize: 13), overflow: TextOverflow.ellipsis, maxLines: 1)),

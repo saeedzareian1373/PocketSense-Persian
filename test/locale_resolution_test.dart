@@ -6,6 +6,7 @@ void main() {
   test('follows a supported device language', () {
     expect(resolveAppLocale(null, const Locale('ar', 'JO')), const Locale('ar'));
     expect(resolveAppLocale(null, const Locale('en', 'US')), const Locale('en'));
+    expect(resolveAppLocale(null, const Locale('fa', 'IR')), const Locale('fa'));
   });
 
   test('falls back to English for other languages, or none', () {
@@ -16,5 +17,6 @@ void main() {
 
   test('the language chosen in Settings wins', () {
     expect(resolveAppLocale(const Locale('ar'), const Locale('en')), const Locale('ar'));
+    expect(resolveAppLocale(const Locale('fa'), const Locale('en')), const Locale('fa'));
   });
 }

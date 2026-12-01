@@ -770,6 +770,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'CRC': 'Costa Rican colón',
       'UYU': 'Uruguayan peso',
       'BOB': 'Bolivian boliviano',
+      'IRR': 'Iranian rial',
+      'IRT': 'Iranian toman',
       'other': '$code',
     });
     return '$_temp0';

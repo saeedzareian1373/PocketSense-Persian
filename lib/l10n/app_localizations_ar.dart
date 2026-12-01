@@ -785,6 +785,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'CRC': 'كولون كوستاريكي',
       'UYU': 'بيزو أوروغوياني',
       'BOB': 'بوليفيانو بوليفي',
+      'IRR': 'ريال إيراني',
+      'IRT': 'تومان إيراني',
       'other': '$code',
     });
     return '$_temp0';

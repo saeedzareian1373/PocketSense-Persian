@@ -181,6 +181,36 @@ class SettingsScreen extends StatelessWidget {
               ),
             ],
           ),
+          ValueListenableBuilder<bool>(
+            valueListenable: AppSettings.persianDigits,
+            builder: (context, persianDigits, _) {
+              final isFa = Localizations.localeOf(context).languageCode == 'fa';
+              return ListTile(
+                leading: const Icon(Icons.pin_outlined),
+                title: Text(isFa ? 'شیوه نمایش اعداد' : 'Digit style'),
+                subtitle: Text(persianDigits ? 'فارسی · ۱۲۳۴۵۶' : 'English · 123456'),
+                onTap: () async {
+                  final picked = await showDialog<bool>(
+                    context: context,
+                    builder: (ctx) => SimpleDialog(
+                      title: Text(isFa ? 'شیوه نمایش اعداد' : 'Digit style'),
+                      children: [
+                        SimpleDialogOption(
+                          onPressed: () => Navigator.pop(ctx, true),
+                          child: const Text('فارسی · ۱۲۳۴۵۶'),
+                        ),
+                        SimpleDialogOption(
+                          onPressed: () => Navigator.pop(ctx, false),
+                          child: const Text('English · 123456'),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (picked != null) await AppSettings.setPersianDigits(picked);
+                },
+              );
+            },
+          ),
         ],
       ),
     );

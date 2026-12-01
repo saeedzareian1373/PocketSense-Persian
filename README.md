@@ -9,9 +9,25 @@
 ![Platforms: Android, Linux, Windows](https://img.shields.io/badge/platforms-Android%20%7C%20Linux%20%7C%20Windows-green)
 ![No internet](https://img.shields.io/badge/network-local%20only-lightgrey)
 
-A private personal finance tracker for Android, Linux and Windows. It works fully offline, in English and Arabic, in any of 100 currencies.
+A private personal finance tracker for Android, Linux and Windows. It works fully offline, in English and Arabic, in any of 102 currencies.
 
 There is no sign-up and no server. Your data stays in an encrypted database on your device. It leaves only as a backup or CSV file you export (backups are encrypted unless you choose otherwise), or, if you turn on sync, encrypted to your own paired devices on your Wi-Fi.
+
+## نسخه فارسی (این شاخه)
+
+این Fork مستقل، نسخه فارسی Pocket Sense را اضافه می‌کند:
+
+- رابط کاربری فارسی و راست‌چین، همراه با ترجمه ۶۳۷ عبارت برنامه
+- تقویم جلالی برای نمایش تاریخ‌ها و انتخاب تاریخ؛ تاریخ‌های ذخیره‌شده همچنان میلادی هستند تا سازگاری و محاسبات اصلی حفظ شوند
+- امکان انتخاب ارقام فارسی یا لاتین از تنظیمات
+- افزودن ریال ایران (IRR) و تومان (IRT) در کنار واحدهای پولی قبلی؛ واحد پول پیش‌فرض اصلی تغییر نکرده است
+- استفاده از همان مسیرهای رمزنگاری و ذخیره‌سازی محلی نسخه پایه؛ این تغییرات منطق رمزنگاری یا ساختار پایگاه داده را تغییر نمی‌دهند
+
+برای فعال‌کردن زبان، از Settings → Language گزینه «فارسی» را انتخاب کنید. تنظیم ارقام در Settings → General در دسترس است.
+
+شناسه بسته اندروید نسخه فارسی `ace.software.pocketsense.persian` است؛ بنابراین می‌توان آن را کنار نسخه اصلی نصب کرد و داده‌های نسخه اصلی دست‌نخورده می‌ماند.
+
+فایل APK آزمایشی پس از اجرای موفق workflow در بخش Actions به‌صورت Artifact در دسترس خواهد بود. این APK با کلید توسعه‌ای ساخته می‌شود. برای انتشار و به‌روزرسانی‌های پایدار باید یک کلید امضای شخصی خودتان را در Secrets مخزن تنظیم کنید؛ هرگز فایل کلید یا گذرواژه آن را در مخزن قرار ندهید.
 
 ## Screenshots
 

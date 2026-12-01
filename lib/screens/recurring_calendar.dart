@@ -5,6 +5,7 @@ import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../utils/calendar.dart';
 import '../utils/format.dart';
+import '../utils/jalali_date.dart';
 import '../utils/recurring.dart';
 import '../settings/app_style.dart';
 import 'circles_screen.dart';
@@ -29,11 +30,25 @@ class _RecurringCalendarState extends State<RecurringCalendar> {
   // Null until the user picks a day or a month; till then both follow today, even past midnight.
   DateTime? _picked, _shown;
   DateTime get _selected => _picked ?? todayDate();
-  DateTime get _month => _shown ?? DateTime(_selected.year, _selected.month);
+  bool get _jalali => Intl.getCurrentLocale().startsWith('fa');
+  DateTime get _month {
+    final anchor = _shown ?? _selected;
+    if (_jalali) {
+      final j = JalaliDate.fromGregorian(anchor);
+      return JalaliDate(j.year, j.month, 1).toGregorian();
+    }
+    return DateTime(anchor.year, anchor.month);
+  }
+  JalaliDate get _jalaliMonth => JalaliDate.fromGregorian(_month);
 
   void _goMonth(int delta) => setState(() {
-    final m = _month;
-    _shown = _picked = DateTime(m.year, m.month + delta);
+    if (_jalali) {
+      final next = _jalaliMonth.addMonths(delta);
+      _shown = _picked = JalaliDate(next.year, next.month, 1).toGregorian();
+    } else {
+      final m = _month;
+      _shown = _picked = DateTime(m.year, m.month + delta);
+    }
   });
 
   Color _color(ColorScheme scheme, CalendarItem i) => i.overdue
@@ -60,15 +75,34 @@ class _RecurringCalendarState extends State<RecurringCalendar> {
     final theme = Theme.of(context);
     final l = context.l10n;
     final today = todayDate();
-    final items = monthItems(_month.year, _month.month, recurring: widget.recurring, loans: widget.loans, circles: widget.circles, today: today);
+    final monthStart = _month;
+    final monthEnd = _jalali
+        ? JalaliDate(_jalaliMonth.year, _jalaliMonth.month, JalaliDate.daysInMonth(_jalaliMonth.year, _jalaliMonth.month)).toGregorian()
+        : DateTime(_month.year, _month.month + 1, 0);
+    final items = monthItemsInRange(
+      start: monthStart,
+      end: monthEnd,
+      recurring: widget.recurring,
+      loans: widget.loans,
+      circles: widget.circles,
+      today: today,
+    );
     final overdue = overdueItems(loans: widget.loans, circles: widget.circles, today: today);
     final due = stillDue(items, today);
     final byDay = <int, List<CalendarItem>>{};
     for (final i in items) {
-      (byDay[i.date.day] ??= []).add(i);
+      final dayNumber = _jalali ? JalaliDate.fromGregorian(i.date).day : i.date.day;
+      (byDay[dayNumber] ??= []).add(i);
     }
-    final dayItems = byDay[_selected.month == _month.month ? _selected.day : 0] ?? const [];
-    final dayLabel = DateFormat.MMMMEEEEd().format(_selected);
+    final selectedJalali = _jalali ? JalaliDate.fromGregorian(_selected) : null;
+    final selectedInMonth = _jalali
+        ? selectedJalali?.year == _jalaliMonth.year && selectedJalali?.month == _jalaliMonth.month
+        : _selected.year == _month.year && _selected.month == _month.month;
+    final selectedDay = _jalali ? selectedJalali!.day : _selected.day;
+    final dayItems = byDay[selectedInMonth ? selectedDay : 0] ?? const [];
+    final dayLabel = _jalali
+        ? '${DateFormat.EEEE().format(_selected)}، ${formatDate(_selected)}'
+        : DateFormat.MMMMEEEEd().format(_selected);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 88),
@@ -77,7 +111,10 @@ class _RecurringCalendarState extends State<RecurringCalendar> {
           children: [
             IconButton(icon: const Icon(Icons.chevron_left), tooltip: MaterialLocalizations.of(context).previousMonthTooltip, onPressed: () => _goMonth(-1)),
             Expanded(
-              child: Text(DateFormat.yMMMM().format(_month), textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
+              child: Text(_jalali
+                  ? '${JalaliDate.monthNames[_jalaliMonth.month - 1]} ${formatDigits(_jalaliMonth.year)}'
+                  : DateFormat.yMMMM().format(_month),
+                  textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
             ),
             IconButton(icon: const Icon(Icons.chevron_right), tooltip: MaterialLocalizations.of(context).nextMonthTooltip, onPressed: () => _goMonth(1)),
           ],
@@ -112,10 +149,12 @@ class _RecurringCalendarState extends State<RecurringCalendar> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final material = MaterialLocalizations.of(context);
-    // Sunday is 0 here; Arabic locales start the week on Saturday.
-    final first = material.firstDayOfWeekIndex;
+    // Sunday is 0 here; Persian and Arabic calendars start the week on Saturday.
+    final first = _jalali ? 6 : material.firstDayOfWeekIndex;
     final lead = (_month.weekday % 7 - first + 7) % 7;
-    final days = DateTime(_month.year, _month.month + 1, 0).day;
+    final days = _jalali
+        ? JalaliDate.daysInMonth(_jalaliMonth.year, _jalaliMonth.month)
+        : DateTime(_month.year, _month.month + 1, 0).day;
     return GridView.count(
       crossAxisCount: 7,
       shrinkWrap: true,
@@ -127,7 +166,15 @@ class _RecurringCalendarState extends State<RecurringCalendar> {
             child: Text(material.narrowWeekdays[(first + i) % 7], style: theme.textTheme.labelSmall?.copyWith(color: scheme.outline)),
           ),
         for (var i = 0; i < lead; i++) const SizedBox.shrink(),
-        for (var n = 1; n <= days; n++) _day(theme, DateTime(_month.year, _month.month, n), byDay[n] ?? const [], today),
+        for (var n = 1; n <= days; n++)
+          _day(
+            theme,
+            _jalali
+                ? JalaliDate(_jalaliMonth.year, _jalaliMonth.month, n).toGregorian()
+                : DateTime(_month.year, _month.month, n),
+            byDay[n] ?? const [],
+            today,
+          ),
       ],
     );
   }
@@ -139,7 +186,7 @@ class _RecurringCalendarState extends State<RecurringCalendar> {
     return Semantics(
       button: true,
       selected: selected,
-      label: '${DateFormat.yMMMMEEEEd().format(d)}, ${context.l10n.calendarDayItems(items.length)}',
+      label: '${_jalali ? formatDate(d) : DateFormat.yMMMMEEEEd().format(d)}, ${context.l10n.calendarDayItems(items.length)}',
       excludeSemantics: true,
       child: Material(
         color: selected ? scheme.secondaryContainer : Colors.transparent,
@@ -160,7 +207,7 @@ class _RecurringCalendarState extends State<RecurringCalendar> {
                         border: Border.all(color: scheme.primary, width: 1.5),
                       )
                     : null,
-                child: Text(DateFormat.d().format(d), style: theme.textTheme.bodyMedium?.copyWith(color: fg)),
+                child: Text(formatDigits(_jalali ? JalaliDate.fromGregorian(d).day : d.day), style: theme.textTheme.bodyMedium?.copyWith(color: fg)),
               ),
               const SizedBox(height: 3),
               SizedBox(
