@@ -1,7 +1,5 @@
-import 'dart:ui' show TextDirection;
-
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' as intl;
 
 import '../utils/format.dart';
 import '../utils/jalali_date.dart';
@@ -15,7 +13,7 @@ Future<DateTime?> pickAppDate({
   required DateTime lastDate,
   String? helpText,
 }) {
-  if (Intl.getCurrentLocale().startsWith('fa')) {
+  if (intl.Intl.getCurrentLocale().startsWith('fa')) {
     return showDialog<DateTime>(
       context: context,
       builder: (_) => _JalaliDatePickerDialog(
